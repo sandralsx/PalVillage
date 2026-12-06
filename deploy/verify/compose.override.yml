@@ -1,0 +1,5 @@
+# Only for deploy/verify/*.mjs: reach Caddy on a free loopback port.
+services:
+  caddy:
+    ports: !override
+      - "127.0.0.1::443"

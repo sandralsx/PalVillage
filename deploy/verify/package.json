@@ -1,0 +1,9 @@
+{
+  "name": "ilands-browser-check",
+  "private": true,
+  "type": "module",
+  "description": "Only for browser-check.mjs. The app itself has no dependencies.",
+  "dependencies": {
+    "playwright": "1.59.1"
+  }
+}

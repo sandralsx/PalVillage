@@ -1,0 +1,57 @@
+services:
+  app:
+    image: ${ILANDS_IMAGE:-ilands-independent:local}
+    build:
+      context: ..
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4174"
+      DATA_DIR: /app/.data
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the canonical HTTPS origin}
+      APP_TIME_ZONE: ${APP_TIME_ZONE:-America/New_York}
+    volumes:
+      - world_data:/app/.data
+    read_only: true
+    # Restore checks copy a backup here; SQLite also keeps temporary files here.
+    tmpfs:
+      - /tmp:size=${TMP_SIZE:-1g},mode=1777
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - |
+          import http from 'node:http';
+          const req = http.get({ hostname: '127.0.0.1', port: 4174, path: '/api/health', headers: { Host: new URL(process.env.APP_ORIGIN).host } }, res => {
+            res.resume();
+            res.on('end', () => process.exit(res.statusCode === 200 ? 0 : 1));
+          });
+          req.setTimeout(3000, () => req.destroy(new Error('Health check timed out')));
+          req.on('error', () => process.exit(1));
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to your chosen public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  world_data:
+  caddy_data:
+  caddy_config:

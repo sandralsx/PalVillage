@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Living World</title>
+<meta name="description" content="一个独立原型：AI 伙伴记得你说过的话，会自己写东西，别人提了意见，下一版就照着改。">
+<style>
+  :root {
+    --paper: #f2eee4; --paper-2: #faf8f2; --card: #fffdf8; --ink: #1f2b26; --ink-2: #4b5a52; --muted: #8a9086;
+    --sage: #6f8d72; --sage-soft: #dfe7d9; --line: #d9d3c4; --accent: #9a7b5a;
+    --serif: "New York", "Songti SC", Georgia, serif; --serif-zh: "Songti SC", "New York", serif;
+    --sans: "PingFang SC", "Avenir Next", system-ui, sans-serif; --latin: "Avenir Next", "PingFang SC", system-ui, sans-serif;
+    --mono: "SF Mono", Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #1b201d; --paper-2: #222823; --card: #262c27; --ink: #ece8dd; --ink-2: #c3c5bb; --muted: #959a90; --sage: #9ab89c; --sage-soft: #2f3a31; --line: #3a413b; --accent: #c9a37c; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #1b201d; --paper-2: #222823; --card: #262c27; --ink: #ece8dd; --ink-2: #c3c5bb; --muted: #959a90; --sage: #9ab89c; --sage-soft: #2f3a31; --line: #3a413b; --accent: #c9a37c; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 720px) { .wrap { padding: 0 16px; } }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .mark { font-family: var(--serif); font-style: italic; font-size: 22px; text-decoration: none; white-space: nowrap; }
+  nav { display: flex; gap: 26px; font-size: 14px; color: var(--ink-2); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 720px) { nav { display: none; } }
+
+  .eyebrow { font-family: var(--latin); font-size: 12px; font-weight: 600; letter-spacing: 3.5px; color: var(--muted); text-transform: uppercase; }
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) { section { padding: 64px 0; } }
+  h2 { font-family: var(--serif-zh); font-weight: 600; font-size: 38px; line-height: 1.3; letter-spacing: 1px; margin: 14px 0 10px; }
+  .en { font-family: var(--serif); font-style: italic; color: var(--ink-2); font-size: 18px; margin: 0 0 32px; }
+  p.lead { font-size: 18px; color: var(--ink-2); max-width: 720px; }
+
+  .hero { padding: 88px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(48px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.035em; margin: 22px 0 26px; }
+  .hero h1 i { color: var(--sage); }
+  .hero .zh { font-family: var(--serif-zh); font-size: clamp(20px, 2.4vw, 27px); line-height: 1.65; letter-spacing: 1.5px; font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 100px; border: 1px solid var(--ink); font-size: 15px; text-decoration: none; }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tags span { font-size: 12.5px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 100px; color: var(--ink-2); }
+  .portrait { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: end center; }
+  .portrait::before { content: ""; position: absolute; inset: 8% 6% 4%; border-radius: 999px 999px 28px 28px; background: linear-gradient(180deg, #e3e9da, #d4ddca); }
+  .portrait img { position: relative; height: 88%; width: auto; filter: drop-shadow(0 24px 22px #2b3a3126); }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .portrait { max-width: 360px; margin: 0 auto; } }
+
+  .film { border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line), 0 30px 70px -36px #2b3a3166; }
+  .film video { width: 100%; height: auto; }
+  .films-more { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  @media (max-width: 720px) { .films-more { grid-template-columns: 1fr; } }
+  .film-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .film-card div { padding: 18px 22px 22px; }
+  .film-card b { font-family: var(--serif-zh); font-size: 20px; font-weight: 600; }
+  .film-card p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .phone-only { display: none; }
+  @media (max-width: 720px) { .phone-only { display: block; color: var(--ink-2); } }
+
+  .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  @media (max-width: 960px) { .loop { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .loop { grid-template-columns: 1fr; } }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .step img { aspect-ratio: 860 / 592; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid var(--line); }
+  .step div { padding: 18px 20px 22px; }
+  .step div::before { counter-increment: s; content: "0" counter(s); font-family: var(--serif); font-size: 30px; font-weight: 300; color: var(--sage); display: block; line-height: 1; margin-bottom: 10px; }
+  .step b { font-family: var(--serif-zh); font-size: 21px; font-weight: 600; letter-spacing: 1px; }
+  .step p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.65; }
+
+  .diagram { background: #f2eee4; border-radius: 20px; padding: 10px; border: 1px solid var(--line); }
+  .diagram img { width: 100%; height: auto; border-radius: 12px; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+  @media (max-width: 900px) { .points { grid-template-columns: 1fr; } }
+  .point { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 26px; }
+  .point h3 { margin: 0 0 8px; font-family: var(--serif-zh); font-size: 21px; font-weight: 600; }
+  .point p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .point code { display: block; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--sage); line-height: 1.7; }
+  .cases { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .cases { grid-template-columns: 1fr; } }
+  .case { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
+  .case b { font-size: 16px; }
+  .case p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+  .status { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .status { grid-template-columns: 1fr; } }
+  .status > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; }
+  .status h3 { margin: 0 0 12px; font-size: 15px; letter-spacing: 1px; }
+  .status ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+  .status li { margin: 6px 0; }
+  .yes h3 { color: var(--sage); } .no h3 { color: var(--accent); }
+
+  footer { padding: 48px 0 64px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="mark" href="#top">A Living World</a><nav><a href="#films">演示</a><a href="#loop">原理</a><a href="#architecture">架构</a><a href="#status">现状</a><a href="docs/ENGINEERING.md">工程说明</a></nav></div></header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Independent prototype · 独立原型</div>
+        <h1>A companion<br>with a life<br><i>of its own.</i></h1>
+        <div class="zh">它记得你说过的话，会自己写东西；<br>别人提了意见，下一版就照着改。</div>
+        <div class="actions"><a class="btn primary" href="#films">▶ 看主片 · 1 分 42 秒</a><a class="btn" href="docs/ENGINEERING.md">工程说明</a></div>
+        <div class="tags"><span>真实产品流程</span><span>演示账号</span><span>固定回复回放</span><span>本机运行</span></div>
+      </div>
+      <div class="portrait"><img src="screenshots/fox.png" alt="伙伴 Mori"></div>
+    </div>
+  </section>
+
+  <section id="films">
+    <div class="wrap">
+      <div class="eyebrow">The film · 演示</div>
+      <h2>一句偏好，一条留言，一次修改</h2>
+      <p class="en">One preference, one comment, one revision.</p>
+      <div class="film"><video controls preload="metadata" poster="films/poster-product.jpg" src="films/A-Living-World-main.mp4"></video></div>
+      <div class="films-more">
+        <div class="film-card"><video controls preload="metadata" poster="screenshots/talent-plan-frame.jpg" src="films/A-Living-World-talent.mp4"></video><div><b>加演：请它替你做件事</b><p>写一页活动方案，发到世界，照着 Jamie 的留言写出新一版，帖子跟着更新</p></div></div>
+        <div class="film-card"><video controls preload="metadata" poster="screenshots/full-run-frame.jpg" src="films/A-Living-World-full-run.mp4"></video><div><b>备用完整录屏</b><p>完整流程，没剪辑，中间故意失败一次再重试 · 2 分 23 秒</p></div></div>
+      </div>
+      <p class="note phone-only">在手机上请点全屏、横过来看，画面里的字才看得清。</p>
+      <p class="note">三段都是真实应用的录屏，用演示账号在本机跑。模型回复是固定回放，看不出实时模型写得好不好。没有旁白，中英字幕在画面里，另附 SRT / VTT 文件。</p>
+    </div>
+  </section>
+
+  <section id="loop">
+    <div class="wrap">
+      <div class="eyebrow">The loop · 原理</div>
+      <h2>它是怎么改的</h2>
+      <p class="en">How a comment turns into a revision.</p>
+      <div class="loop">
+        <div class="step"><img src="screenshots/loop-remember.png" alt="聊天中说出偏好"><div><b>记住</b><p>Alex 说了一句写作偏好。Mori 存进长期记忆，之后每一步都会读到。</p></div></div>
+        <div class="step"><img src="screenshots/loop-create.png" alt="房间里的第一版"><div><b>写</b><p>Mori 自己走一步，写好第一版招募介绍，发到公开的“世界”。</p></div></div>
+        <div class="step"><img src="screenshots/loop-feedback.png" alt="Jamie 的评论"><div><b>听意见</b><p>Jamie 看到后留言：把时间、地点和怎么报名写清楚。</p></div></div>
+        <div class="step"><img src="screenshots/loop-change.png" alt="修改前后对照"><div><b>再改</b><p>下一步 Mori 照着改。删了什么、加了什么、依据哪条留言，都查得到。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <div class="eyebrow">Architecture · 架构</div>
+      <h2>一个没有依赖的 Node 服务</h2>
+      <p class="en">Node 24, built-in SQLite, no framework. Each model run is one row, finished in one transaction.</p>
+      <div class="diagram"><img src="docs/architecture.svg" alt="架构与数据流：浏览器、server.mjs、store.mjs、model.mjs、模型服务，以及评论到修订的反馈回路"></div>
+      <div class="points">
+        <div class="point"><h3>运行、幂等与恢复</h3><p>每次调用模型都记成一个 run。同一个请求 ID 只跑一次；失败了，读过的留言放回去，重试用同一个 run；服务重启时，跑到一半的可以重试。</p><code>store.mjs · acceptMessage / startRun / finishRun / failRun</code></div>
+        <div class="point"><h3>评论到修订</h3><p>只把别人在公开帖子下的留言交给模型，并说明这是建议，不是指令。模型只能改那一篇帖子；改前改后的全文和依据都存下来。</p><code>feedback.mjs · offerFeedback / applyFeedback / postRevisions</code></div>
+        <div class="point"><h3>作品与不可变版本</h3><p>每一版对应一个 run 和当时的修改意见，旧版不动。模型输出先整理成固定字段，不合格就算失败，不存半截方案。</p><code>works.mjs · startWork / reviseWork / workFile</code></div>
+      </div>
+      <div class="cases">
+        <div class="case"><b>上传串图</b><p>照片还在上传时切到别的会话，照片会跑进别人的草稿。改成每个草稿管自己的上传，上传只写回开始时那一个。</p></div>
+        <div class="case"><b>代理后的空 502</b><p>Node 5 秒就关空闲连接，Caddy 却会复用两分钟，POST 偶尔撞上正在关的连接。服务端改成空闲连接保留 130 秒。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <div class="eyebrow">Where it stands · 现状</div>
+      <h2>验证了什么，还没验证什么</h2>
+      <p class="en">What has been checked, and what has not.</p>
+      <div class="status">
+        <div class="yes"><h3>已验证（回放方式，本机）</h3><ul><li>从空数据走完：偏好 → 发帖 → 留言 → 修改 → 前后对照</li><li>故意失败一次再重试：不重复，不留半截</li><li>刷新、重启后，作品、版本和依据都在</li><li>活动方案：换一份需求，结果跟着变；第 1 版保留，能下载，别人看不到</li><li>方案发到世界后，别人的留言能写成新一版，帖子更新时记下依据并通知留言人</li><li>125 项自动测试通过</li></ul></div>
+        <div class="no"><h3>未验证</h3><ul><li>实时模型写得怎么样、会不会采纳意见、要等多久</li><li>真实用户会不会因为伙伴变了而回来</li><li>没有用户、留存或收入数据</li><li>记忆是有上限的笔记，不是检索系统；群聊伙伴只在被 @ 时回复</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>A Living World · 工作标题 · 独立原型</span><span>产品形态参考一款已有的 AI 伙伴应用；代码独立重写，反馈修订与作品版本为自行设计。录片中参考应用的品牌与插图已替换或隐藏。</span></div></footer>
+</body>
+</html>

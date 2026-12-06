@@ -1,0 +1,6 @@
+# Only for browser-check.mjs: a browser sends the port in its Origin, so Caddy
+# and APP_ORIGIN use the same fixed port.
+services:
+  caddy:
+    ports: !override
+      - "127.0.0.1:${VERIFY_PORT}:${VERIFY_PORT}"

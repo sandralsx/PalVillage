@@ -1,0 +1,6 @@
+{$DOMAIN} {
+    reverse_proxy app:4174 {
+        header_up Host {$DOMAIN}
+        flush_interval -1
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ilands-independent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.test.mjs",
+    "i18n-report": "node tools/i18n-report.mjs",
+    "dark-theme": "node tools/dark-theme.mjs",
+    "demo": "node demo.mjs start",
+    "demo:live": "node demo.mjs start --live",
+    "demo:reset": "node demo.mjs reset",
+    "demo:check": "node demo.mjs check",
+    "demo:fail-next": "node demo.mjs fail-next"
+  }
+}

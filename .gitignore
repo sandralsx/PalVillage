@@ -1,0 +1,22 @@
+.data/
+.env
+node_modules/
+*.log
+.DS_Store
+# Never commit runtime secrets or databases, wherever they end up.
+master.key
+owner-setup.code
+*.sqlite
+*.sqlite-*
+# Generated QA screenshots stay local; the written reports are kept.
+output/*.png
+.demo-data/
+output/film/
+.demo-model.env
+# Machine-local tooling, publishing helpers and Windows verification output.
+.tools/
+output/publish-local/
+output/windows-*
+**/.env
+**/.env.*
+!**/.env.example

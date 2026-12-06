@@ -1,0 +1,42 @@
+ok - final image running: ilands-independent:browser-87146 behind Caddy at https://localhost:58457
+ok - first use: register, 10-screen welcome, model test and save, first reply
+ok - failed send: error shown, survives a refresh, retry gets the reply
+ok - offline send: message waits while offline, then sends once and gets a reply
+ok - sign in again: chat history is back
+ok - two more accounts: each in its own browser session, model step skipped
+ok - posts and notifications: Bob posts, Alice sees and likes it, Bob is notified
+ok - visitor chat: Bob accepts the notice and gets a reply; Alice sees the visitor
+ok - group chat: invitation, join, messages both ways, mentioned agent replies
+ok - @ while messages arrive: two sessions: list, draft, cursor and mention survive redraws; a held press and a tap land; sent once and Mori replies
+ok - dressing: saved, survives a refresh, Bob's room is unchanged
+ok - separation: other accounts see Mori's public room, not Alice's chat, group or visitors
+ok - phone-sized viewport: 390 x 844, no sideways scrolling
+ok - upload: image chosen in the page, posted and shown
+ok - character choices: all four cutouts preview and save; refresh and visitors agree, other accounts are unchanged
+ok - one character everywhere: Home, chat, public profile, room and group chat use the same character
+ok - room flow: Home, character, chat, room log, decor preview, cancel, save, back Home; kept after refresh and seen by others
+ok - moods: busy during a reply, idle after, resting without a model, sleep at night unless turned off
+ok - reduced motion: no animation; the sleeping z's stay visible
+ok - missing art: room colours and initials remain, no broken images, chat still works
+ok - phone-sized layouts: 390 x 844 and 360 x 640: Home, chat, room, profile and decor fit; viewport only, not a real phone
+ok - resting, two sessions: no model and used-up calls look the same to owner and visitor; the visitor's response has no model details
+ok - room bubble: a visitor sees the room's own status, or a visitor's greeting when it has none
+ok - one clock: Tokyo and Los Angeles browsers agree at 21:00, 23:00, 00:00, 07:00 and 12:00 server time, with night sleep on and off
+ok - earning: real replies earn First Words, Team Player and level 2
+ok - default wall: an account with no saved layout shows its badges in the order earned, to everyone
+ok - badge details: condition, progress and earned time; locked badges show progress so far
+ok - wall saved: kept after refresh and sign-in; another session and a visitor see the same layout
+ok - refusals: a visitor cannot change the wall; a badge not earned yet cannot be placed, even by a direct request
+ok - rewards: three requests at once and one more later pay 40 credits once
+ok - phone-sized wall: 390 x 844 and 360 x 640: wall, arranging by tap, details and the visitor's view fit; viewport only, not a real phone
+ok - wall reset: back to the default for the owner and the visitor
+ok - Chinese and dark: the wall reads in Chinese on the dark theme
+ok - visitor photo: choose, preview, remove, send; the mock model confirms the photo was in the request
+ok - photo access: visitor and owner can read it after a refresh; a third account gets 404 and cannot reuse the id
+ok - failed photo: the error survives a refresh; retrying sends one message and keeps the photo
+ok - model without vision: asked again without the photo, told it cannot see it; both people see that note
+ok - photo removed: the visitor takes a photo back; the file is gone for both, the words stay
+ok - phone-sized photos: 390 x 844: composer and the owner's view fit; viewport only, not a real phone
+ok - credits wording: named as credits, separate from model costs; the balance is unchanged
+ok - page errors: none in any session
+BROWSER CHECK PASSED

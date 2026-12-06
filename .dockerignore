@@ -1,0 +1,25 @@
+# Allow only the application runtime into the build context.
+**
+!Dockerfile
+!package.json
+!*.mjs
+!client/
+!client/**
+
+# Keep private/development files excluded even if later placed under client/.
+**/.env*
+**/.data
+**/.data/**
+**/node_modules
+**/node_modules/**
+**/.git
+**/.git/**
+**/output
+**/output/**
+**/qa-*
+**/demo.mjs
+**/*.test.*
+**/test-results
+**/test-results/**
+**/playwright-report
+**/playwright-report/**

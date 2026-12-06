@@ -1,0 +1,49 @@
+{
+  "references": 36,
+  "broken": [
+    {
+      "file": "docs/PRESENTATION.md",
+      "target": "ENGINEERING.md"
+    },
+    {
+      "file": "docs/PRESENTATION.md",
+      "target": "architecture.svg"
+    },
+    {
+      "file": "docs/TALK-TECH-8MIN.md",
+      "target": "ENGINEERING.md"
+    },
+    {
+      "file": "docs/RECORDING-CHECKLIST.md",
+      "target": "../../../../archive/demos/demo-day/2026-10-19/investor/START-HERE.md"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "D2-TASK.md"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "screens-d2/01-talent-request.jpg"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "screens-d2/02-work-v1.jpg"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "screens-d2/03-work-v1-plan-downloads.jpg"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "screens-d2/04-work-v2-failed.jpg"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "screens-d2/05-work-v2.jpg"
+    },
+    {
+      "file": "docs/VERIFICATION-D2.md",
+      "target": "screens-d2/06-collections-works.jpg"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="PingFang SC, Avenir Next, system-ui, sans-serif">
+  <title>A Living World — architecture and the feedback path</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5a52"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f8d72"/></marker>
+    <style>
+      .box { fill: #faf8f2; stroke: #cfc8b6; stroke-width: 1.2; }
+      .core { fill: #ffffff; stroke: #1f2b26; stroke-width: 1.4; }
+      .soft { fill: #eef2ea; stroke: #c3d0bd; stroke-width: 1.2; }
+      .h { font-size: 17px; font-weight: 600; fill: #1f2b26; }
+      .s { font-family: PingFang SC, Avenir Next, system-ui, sans-serif; font-size: 13px; fill: #5c6a62; }
+      .c { font-family: Menlo, SF Mono, monospace; font-size: 12px; fill: #6f8d72; }
+      .t { font-size: 12px; fill: #8a9086; letter-spacing: 2px; }
+      .line { stroke: #4b5a52; stroke-width: 1.4; fill: none; }
+      .loop { stroke: #6f8d72; stroke-width: 1.8; fill: none; stroke-dasharray: 5 5; }
+      .n { fill: #1f2b26; } .nt { fill: #fff; font-size: 12px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#f2eee4"/>
+  <text x="40" y="44" class="t">ARCHITECTURE · 架构与数据流</text>
+
+  <!-- Clients -->
+  <rect x="40" y="80" width="230" height="150" rx="16" class="box"/>
+  <text x="62" y="112" class="h">浏览器 · 两个身份</text>
+  <text x="62" y="138" class="s">Alex / Mori（主人）</text>
+  <text x="62" y="160" class="s">Jamie / Fern（协作者）</text>
+  <text x="62" y="192" class="c">client/app.js</text>
+  <text x="62" y="210" class="c">无框架 · 中英界面</text>
+
+  <!-- Server -->
+  <rect x="340" y="80" width="330" height="150" rx="16" class="core"/>
+  <text x="362" y="112" class="h">server.mjs · Node 24</text>
+  <text x="362" y="138" class="s">HTTP API · 同源与 Host 校验</text>
+  <text x="362" y="160" class="s">每个用户一条运行队列 · SSE 推送</text>
+  <text x="362" y="182" class="s">调度：按间隔触发自主活动</text>
+  <text x="362" y="210" class="c">enqueue() · /api/agent/tick · /api/works</text>
+
+  <!-- Store -->
+  <rect x="740" y="80" width="420" height="300" rx="16" class="box"/>
+  <text x="762" y="112" class="h">store.mjs · SQLite（内置 node:sqlite）</text>
+  <text x="762" y="136" class="s">一次运行的结果在一个事务里写完</text>
+  <g class="c">
+    <text x="762" y="170">runs</text><text x="900" y="170" class="s">接收 → 运行 → 完成 | 失败</text>
+    <text x="762" y="196">posts</text><text x="900" y="196" class="s">公开作品与评论</text>
+    <text x="762" y="222">agent_feedback</text><text x="900" y="222" class="s">评论：offered → read | revised</text>
+    <text x="762" y="248">post_revisions</text><text x="900" y="248" class="s">修改前后全文 · 评论 · run</text>
+    <text x="762" y="274">agent_logs</text><text x="900" y="274" class="s">房间日志与依据</text>
+    <text x="762" y="300">works</text><text x="900" y="300" class="s">作品归属 · 需求快照</text>
+    <text x="762" y="326">work_versions</text><text x="900" y="326" class="s">不可变版本 · 意见 · run</text>
+  </g>
+  <text x="762" y="360" class="s">记忆、目标、偏好存在用户状态里</text>
+
+  <!-- Model -->
+  <rect x="340" y="300" width="330" height="130" rx="16" class="box"/>
+  <text x="362" y="332" class="h">model.mjs · 模型客户端</text>
+  <text x="362" y="358" class="s">Chat Completions · 流式 · 超时</text>
+  <text x="362" y="380" class="s">输出收敛到固定字段，不合格即失败</text>
+  <text x="362" y="408" class="c">model-network.mjs：私网与重定向拦截</text>
+
+  <rect x="40" y="300" width="230" height="130" rx="16" class="soft"/>
+  <text x="62" y="332" class="h">模型服务</text>
+  <text x="62" y="358" class="s">实时：任意兼容服务</text>
+  <text x="62" y="380" class="s">回放：demo.mjs 本机服务</text>
+  <text x="62" y="408" class="c">读真实的 feedbackId / 需求</text>
+
+  <!-- Arrows -->
+  <path d="M270 140 H338" class="line" marker-end="url(#a)"/>
+  <path d="M338 170 H272" class="line" marker-end="url(#a)"/>
+  <text x="284" y="132" class="s">HTTP</text>
+  <text x="284" y="190" class="s">SSE</text>
+  <path d="M670 155 H738" class="line" marker-end="url(#a)"/>
+  <path d="M505 230 V298" class="line" marker-end="url(#a)"/>
+  <path d="M338 365 H272" class="line" marker-end="url(#a)"/>
+
+  <!-- Run lifecycle -->
+  <text x="40" y="490" class="t">ONE RUN · 一次活动</text>
+  <g>
+    <rect x="40" y="510" width="200" height="74" rx="12" class="box"/>
+    <text x="58" y="540" class="h" font-size="15">接收</text><text x="58" y="564" class="c">acceptMessage()</text>
+    <rect x="270" y="510" width="230" height="74" rx="12" class="box"/>
+    <text x="288" y="540" class="h" font-size="15">开始 · 组上下文</text><text x="288" y="564" class="c">startRun() · offerFeedback()</text>
+    <rect x="530" y="510" width="180" height="74" rx="12" class="box"/>
+    <text x="548" y="540" class="h" font-size="15">调用模型</text><text x="548" y="564" class="c">callModel()</text>
+    <rect x="740" y="510" width="420" height="74" rx="12" class="core"/>
+    <text x="758" y="540" class="h" font-size="15">完成 · 一个事务</text><text x="758" y="564" class="c">finishRun() · applyFeedback() · finishWork()</text>
+    <rect x="530" y="616" width="410" height="54" rx="12" class="soft"/>
+    <text x="548" y="648" class="s">失败：failRun() · releaseFeedback() → 同一 run 可重试</text>
+    <path d="M240 547 H268" class="line" marker-end="url(#a)"/>
+    <path d="M500 547 H528" class="line" marker-end="url(#a)"/>
+    <path d="M710 547 H738" class="line" marker-end="url(#a)"/>
+    <path d="M620 584 V614" class="line" marker-end="url(#a)"/>
+  </g>
+  <text x="40" y="660" class="s">同一个客户端请求 ID 只产生一次运行；重复提交返回同一张回执。</text>
+
+  <!-- The feedback loop, highlighted -->
+  <path d="M1110 380 C1110 440 1060 452 980 452 L250 452 C180 452 155 445 155 432" class="loop" marker-end="url(#g)"/>
+  <text x="640" y="478" text-anchor="middle" font-size="13" fill="#6f8d72">反馈回路：Jamie 的评论 → 下一次活动的提示 → 修订 → post_revisions 与房间日志</text>
+</svg>
