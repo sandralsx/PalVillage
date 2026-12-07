@@ -104,7 +104,7 @@ export function verifyFolder(folder, manifest = JSON.parse(readFileSync(join(fol
 export async function restoreDrill(folder, StoreClass) {
   const check = verifyFolder(folder);
   if (!check.ok) return { ok: false, problems: check.problems };
-  const scratch = mkdtempSync(join(tmpdir(), "ilands-restore-drill-"));
+  const scratch = mkdtempSync(join(tmpdir(), "palvillage-restore-drill-"));
   try {
     cpSync(folder, scratch, { recursive: true });
     rmSync(join(scratch, "manifest.json"));

@@ -8,7 +8,7 @@ import {createApplication} from './server.mjs';
 import {retainedInvite,forgetInvite} from './client/invite.js';
 
 async function fixture(t) {
-  const dir=await mkdtemp(join(tmpdir(),'island-referrals-'));
+  const dir=await mkdtemp(join(tmpdir(),'palvillage-referrals-'));
   const store=new Store(dir);
   t.after(async()=>{store.close();await rm(dir,{recursive:true,force:true});});
   const register=name=>store.register({username:name,password:'local-test-only',name,agentName:name+' agent'});
@@ -70,7 +70,7 @@ test('only the first validated invite is retained, with a strict seven-day local
 });
 
 test('anonymous invite validation returns no account data and browser modules use JavaScript MIME',async t=>{
-  const dir=await mkdtemp(join(tmpdir(),'island-invite-api-'));
+  const dir=await mkdtemp(join(tmpdir(),'palvillage-invite-api-'));
   const app=createApplication({dataDir:dir,appOrigin:'',host:'127.0.0.1'});await app.listen(0);
   t.after(async()=>{await app.close();await rm(dir,{recursive:true,force:true});});
   const owner=app.store.register({username:'private-inviter@example.com',password:'local-test-only',name:'Inviter',agentName:'Fern'}),code=app.store.invitation(owner).code;

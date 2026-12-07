@@ -31,13 +31,13 @@ Alex 打开 `http://127.0.0.1:4180`，Jamie 打开 `http://localhost:4180`，账
 
 ## 3. 素材
 
-演示包在项目目录 `deliverables/a-living-world-demo/`（不在 git 里），打开 `index.html` 即项目首页；`START-HERE.md` 说明每个文件。
+演示包在项目目录 `deliverables/palvillage-demo/`（不在 git 里），打开 `index.html` 即项目首页；`START-HERE.md` 说明每个文件。
 
 | 素材 | 文件 | 目标时长 | 实际时长 |
 | --- | --- | --- | --- |
-| 主片（D1） | `films/A-Living-World-main.mp4` | 90–180 秒 | 102 秒 |
-| 加演（D2 + D4） | `films/A-Living-World-talent.mp4` | 60–90 秒 | 97 秒 |
-| 备用完整录屏 | `films/A-Living-World-full-run.mp4` | 不限，保留实际等待 | 169 秒，未加速、未剪辑 |
+| 主片（D1） | `films/PalVillage-main.mp4` | 90–180 秒 | 102 秒 |
+| 加演（D2 + D4） | `films/PalVillage-talent.mp4` | 60–90 秒 | 97 秒 |
+| 备用完整录屏 | `films/PalVillage-full-run.mp4` | 不限，保留实际等待 | 169 秒，未加速、未剪辑 |
 | 字幕 | `films/*.srt`、`*.vtt`，MP4 内另有中英字幕轨 | | |
 | 关键截图 | `screenshots/`：`trace`（修订对照）、`talent-plan`（作品详情与下载）、`talent-revise`（版本）、`full-run-fail`（失败恢复）等 | | |
 

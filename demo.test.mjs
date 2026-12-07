@@ -113,7 +113,7 @@ test("the demo never uses or deletes the normal data directory", async (t) => {
   assert.ok(existsSync(join(dir, "keep.txt")));
   const demo = join(dir, "demo");
   await mkdir(demo);
-  await writeFile(join(demo, ".ilands-demo"), "");
+  await writeFile(join(demo, ".palvillage-demo"), "");
   wipe(demo);
   assert.equal(existsSync(demo), false);
 });

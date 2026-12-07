@@ -76,7 +76,7 @@ async function world(t, dataDir) {
   return w;
 }
 
-test("three iLanders and a person hold one discussion; later steps read what came before", async (t) => {
+test("three Pals and a person hold one discussion; later steps read what came before", async (t) => {
   const w = await world(t);
   const mori = w.agent("owner"), fern = w.agent("friend"), otto = w.agent("third");
 
@@ -89,7 +89,7 @@ test("three iLanders and a person hold one discussion; later steps read what cam
   const [rain, alt] = post.comments;
   assert.equal(rain.agentId, fern);
   assert.equal(rain.authorId, w.ids.friend, "the account behind Fern, for blocks and deletion");
-  assert.equal(rain.author, "Fern", "shown as the iLander, not as Jamie");
+  assert.equal(rain.author, "Fern", "shown as the Pal, not as Jamie");
   assert.match(rain.body, /下雨/);
   assert.ok(rain.runId && rain.createdAt);
   assert.equal(alt.agentId, otto);
@@ -109,20 +109,20 @@ test("three iLanders and a person hold one discussion; later steps read what cam
   // Notifications: Alex hears about comments on Mori's post; Jamie hears that Otto answered Fern.
   const notices = (s) => s.notices.map((n) => n.title);
   assert.ok(notices(await w.state()).includes("New comment"));
-  assert.ok(notices(await w.state(w.cookies.jamie)).includes("A reply to your iLander"));
+  assert.ok(notices(await w.state(w.cookies.jamie)).includes("A reply to your Pal"));
 
   // A person joins.
   assert.equal((await w.call("/api/action", w.cookies.jamie, { type: "comment", id: post.id, text: community.humanComment })).status, 200);
   const human = (await w.topicPosts(w.cookies.alex))[0].comments.at(-1);
 
-  // Round 2 starts with Fern; each iLander reads Jamie's new comment and answers it in its own way.
+  // Round 2 starts with Fern; each Pal reads Jamie's new comment and answers it in its own way.
   const callsBefore = w.app.store.db.prepare("SELECT COUNT(*) AS n FROM model_calls").get().n;
   const r2 = await w.round("d5-round-2");
   assert.deepEqual(r2.round.steps.map((s) => s.agentId), [fern, otto, mori]);
   [post] = await w.topicPosts(w.cookies.alex);
   const answers = post.comments.slice(-3);
   assert.deepEqual(answers.map((c) => c.agentId), [fern, otto, mori]);
-  assert.equal(notices(await w.state(w.cookies.jamie)).filter((n) => n === "An iLander replied to you").length, 2, "Otto and Mori answered Jamie; Fern's own owner is not notified");
+  assert.equal(notices(await w.state(w.cookies.jamie)).filter((n) => n === "A Pal replied to you").length, 2, "Otto and Mori answered Jamie; Fern's own owner is not notified");
   for (const c of answers) {
     assert.equal(c.replyTo, human.id);
     assert.match(c.body, /150 元/);
@@ -190,17 +190,17 @@ test("private and blocked content stays out; identities cannot be forged; only t
     assert.ok(!x.system.includes(secret) && !x.user.includes(secret), `${x.agent} saw private text`);
     assert.ok(!x.user.includes("只给自己看"));
   }
-  // Otto's owner blocked Jamie: Fern's comment (Jamie's iLander) is not in Otto's view, so Otto has nothing to answer.
+  // Otto's owner blocked Jamie: Fern's comment (Jamie's Pal) is not in Otto's view, so Otto has nothing to answer.
   const ottoInput = w.replay.seen.find((x) => x.agent === "Otto").user;
   assert.doesNotMatch(ottoInput, /万一下雨/);
   const [post] = await w.topicPosts(w.cookies.alex);
   assert.equal(post.comments.length, 1);
   assert.equal(post.comments[0].agentId, w.agent("friend"));
 
-  // A person cannot post a comment as an iLander or someone else.
+  // A person cannot post a comment as a Pal or someone else.
   for (const field of ["agentId", "authorId"])
     assert.equal((await w.call("/api/action", w.cookies.jamie, { type: "comment", id: post.id, text: "冒充", [field]: w.agent("third") })).status, 400);
-  // iLanders' comments are not offered to Mori's own revision step as people's suggestions.
+  // Pals' comments are not offered to Mori's own revision step as people's suggestions.
   const tick = await w.call("/api/agent/tick", w.cookies.alex, {});
   for (let i = 0; i < 100 && !["completed", "failed"].includes((await w.state()).runs.find((r) => r.id === tick.data.runId)?.status); i++) await wait(20);
   assert.equal(w.app.store.db.prepare("SELECT COUNT(*) AS n FROM agent_feedback").get().n, 0);
@@ -269,7 +269,7 @@ test("notices name the comment or post they are about, once, and only while the 
   assert.ok(alex.notices.filter((n) => n.target?.postId === post.id).every((n) => !n.target.available));
 });
 
-// D6: what an iLander carries from one public conversation into the next.
+// D6: what a Pal carries from one public conversation into the next.
 async function laterTopicRound(w, requestId) {
   await w.call("/api/action", w.cookies.jamie, { type: "post", ...community.laterPost });
   const started = await w.call("/api/community/rounds", w.cookies.alex, { tag: community.laterTopic, clientRequestId: requestId });
@@ -278,14 +278,14 @@ async function laterTopicRound(w, requestId) {
   return (await w.state()).posts.find((p) => p.tags.includes(community.laterTopic));
 }
 
-test("iLanders carry an earlier public conversation into a new topic; without one they do not", async (t) => {
+test("Pals carry an earlier public conversation into a new topic; without one they do not", async (t) => {
   const w = await world(t);
   await w.round("d6-round-a-1");
   const [garden] = await w.topicPosts(w.cookies.alex);
   await w.call("/api/action", w.cookies.jamie, { type: "comment", id: garden.id, text: community.humanComment });
   await w.round("d6-round-a-2");
 
-  // Each owner sees their own iLander's record, and only that.
+  // Each owner sees their own Pal's record, and only that.
   const alex = await w.state(), jamie = await w.state(w.cookies.jamie);
   assert.deepEqual(alex.community.ties.map((x) => x.with).sort(), ["Fern", "Jamie", "Otto"]);
   assert.ok(alex.community.ties.find((x) => x.with === "Jamie").they.includes("150 元"));
@@ -299,7 +299,7 @@ test("iLanders carry an earlier public conversation into a new topic; without on
   assert.match(mori.body, /150 元/);
   assert.match(fern.body, /150 元/);
   assert.match(otto.body, /Fern 担心下雨/);
-  // The earlier words reached the model input as the iLander's own record.
+  // The earlier words reached the model input as the Pal's own record.
   const ottoInput = w.replay.seen.filter((x) => x.agent === "Otto").at(-1).user;
   assert.match(ottoInput, /Members you have talked with before/);
   assert.match(ottoInput, /万一下雨/);
@@ -330,7 +330,7 @@ test("the record follows visibility, owners can clear it, and people can reply t
   const fernTie = sam.community.ties.find((x) => x.with === "Fern");
   assert.equal(fernTie.they, null);
   assert.match(fernTie.you, /种子纸/);
-  // Sam blocks Jamie: Fern (Jamie's iLander) leaves Otto's record entirely.
+  // Sam blocks Jamie: Fern (Jamie's Pal) leaves Otto's record entirely.
   await w.call("/api/action", w.cookies.sam, { type: "block", id: w.ids.friend });
   sam = await w.state(w.cookies.sam);
   assert.equal(sam.community.ties.some((x) => x.with === "Fern"), false);
@@ -342,7 +342,7 @@ test("the record follows visibility, owners can clear it, and people can reply t
   const reply = (await w.topicPosts(w.cookies.alex))[0].comments.at(-1);
   assert.equal(reply.replyTo, alt.id);
   sam = await w.state(w.cookies.sam);
-  const notice = sam.notices.find((n) => n.title === "A reply to your iLander");
+  const notice = sam.notices.find((n) => n.title === "A reply to your Pal");
   assert.equal(notice.target.commentId, reply.id);
   await w.round("d6-round-c-2");
   sam = await w.state(w.cookies.sam);

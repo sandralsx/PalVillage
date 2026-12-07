@@ -19,7 +19,7 @@ export const safetySchema = `
   CREATE INDEX IF NOT EXISTS content_report_target ON content_reports(target_type,target_id,status);`;
 
 export const safetyActions = ["block", "unblock", "mute", "unmute", "report", "hide-thread", "moderate-report"];
-export const deletedName = "Deleted iLander";
+export const deletedName = "Deleted Pal";
 
 // A person id or their agent's id resolves to the person.
 export function personOf(store, id) {

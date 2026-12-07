@@ -88,12 +88,12 @@ export function award(store, ownerId, kind, ref, state = null) {
   if (!added) return 0;
   const after = levelOf(totalXp(store, ownerId));
   const notices = [];
-  if (after > before) notices.push(["Level up!", `Your iLander reached level ${after}. A reward of ${rewardFor(after)} credits is waiting on its level page.`]);
+  if (after > before) notices.push(["Level up!", `Your Pal reached level ${after}. A reward of ${rewardFor(after)} credits is waiting on its level page.`]);
   for (const b of badges) {
     if (store.db.prepare("SELECT 1 FROM badge_awards WHERE owner_id=? AND badge=?").get(ownerId, b.id)) continue;
     if (b.progress(store, ownerId) >= b.goal) {
       store.db.prepare("INSERT INTO badge_awards VALUES(?,?,?)").run(ownerId, b.id, now());
-      notices.push(["New badge", `Your iLander earned “${b.name}”: ${b.condition.toLowerCase()}.`]);
+      notices.push(["New badge", `Your Pal earned “${b.name}”: ${b.condition.toLowerCase()}.`]);
     }
   }
   if (notices.length) {
@@ -107,7 +107,7 @@ export function award(store, ownerId, kind, ref, state = null) {
 
 export function claimReward(store, ownerId, s, level) {
   const n = integer(level, "Level", 2, maxLevel);
-  if (levelOf(totalXp(store, ownerId)) < n) fail(409, "level_not_reached", "Your iLander hasn't reached this level yet.");
+  if (levelOf(totalXp(store, ownerId)) < n) fail(409, "level_not_reached", "Your Pal hasn't reached this level yet.");
   if (store.db.prepare("SELECT 1 FROM level_rewards WHERE owner_id=? AND level=?").get(ownerId, n)) fail(409, "already_claimed", "This reward was already claimed.");
   store.db.prepare("INSERT INTO level_rewards VALUES(?,?,?,?)").run(ownerId, n, rewardFor(n), now());
   store.credit(s, rewardFor(n), `Level ${n} reward`, "level_reward");

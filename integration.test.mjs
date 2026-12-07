@@ -8,7 +8,7 @@ import { createApplication } from './server.mjs';
 
 const account = (username, extra={}) => ({username, password:'local-test-password', name:username, agentName:username+' agent', ...extra});
 async function fixture(t, options={}) {
-  const dataDir = await mkdtemp(join(tmpdir(),'island-test-'));
+  const dataDir = await mkdtemp(join(tmpdir(),'palvillage-test-'));
   const app = createApplication({dataDir, schedulerMs:3600000, host:'127.0.0.1', appOrigin:'https://world.example', ownerSetupCode:'test-owner-setup-code', ...options});
   await app.listen(0);
   t.after(async()=>{await app.close(); await rm(dataDir,{recursive:true,force:true});});
@@ -48,13 +48,13 @@ test('setup code is generated privately and reused without leaking through sessi
 });
 
 test('canonical Host and Origin, secure cookies, logout and authenticated state', async t=>{
-  const {send,register}=await fixture(t,{sessionCookieName:'island_test_session'});
+  const {send,register}=await fixture(t,{sessionCookieName:'palvillage_test_session'});
   assert.equal((await send('/api/health',{headers:{Host:'attacker.example'}})).status,403);
   assert.equal((await send('/api/health',{headers:{Origin:'https://attacker.example'}})).status,403);
   assert.equal((await send('/api/health',{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
   assert.equal((await send('/api/health',{headers:{'X-Forwarded-Host':'attacker.example'}})).status,200);
   const owner=await register('owner');const cookie=owner.cookie;
-  assert.match(owner.headers['set-cookie'][0],/island_test_session=.*HttpOnly; SameSite=Strict;.*Secure/);
+  assert.match(owner.headers['set-cookie'][0],/palvillage_test_session=.*HttpOnly; SameSite=Strict;.*Secure/);
   assert.equal((await send('/api/state')).status,401);
   assert.equal((await send('/api/state',{cookie})).data.profile.id,owner.data.user.id);
   assert.equal((await send('/api/auth/login',{method:'POST',input:{username:'owner',password:'wrong'}})).status,401);

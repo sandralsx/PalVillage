@@ -153,7 +153,7 @@ ${prefix} .home-scene {
   filter: brightness(0.8) saturate(0.9);
 }
 ${prefix} img.nav-icon,
-${prefix} img[src$="wordmark.png"] {
+${prefix} img[src$="palvillage-wordmark.svg"] {
   filter: invert(1) hue-rotate(180deg);
 }
 `;

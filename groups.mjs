@@ -111,9 +111,9 @@ export function groupAction(store, id, s, a) {
       member(store, g, id);
       openOnly(g);
       const agentId = store.row(id).agent_id;
-      if (groupAgent(store, g.id, agentId)) fail(409, "group_already_member", "Your iLander is already in this group.");
+      if (groupAgent(store, g.id, agentId)) fail(409, "group_already_member", "Your Pal is already in this group.");
       const c = store.config(id);
-      if (!(c.baseURL && c.model)) fail(409, "model_not_configured", "Connect a model so your iLander can reply in groups.");
+      if (!(c.baseURL && c.model)) fail(409, "model_not_configured", "Connect a model so your Pal can reply in groups.");
       if (memberCount(store, g.id) + agentCount(store, g.id) >= maxMembers) fail(409, "group_full", `A group can have up to ${maxMembers} members.`);
       store.db.prepare("INSERT INTO group_agents VALUES(?,?,?,?,0)").run(g.id, agentId, id, now());
       return g.id;
@@ -121,18 +121,18 @@ export function groupAction(store, id, s, a) {
     case "group-agent-remove": {
       const g = group(store, a.id),
         m = member(store, g, id),
-        agent = groupAgent(store, g.id, text(a.agent, "iLander", 128));
-      if (!agent) fail(404, "not_found", "This iLander is not in the group.");
-      if (agent.owner_id !== id && m.role !== "owner") fail(403, "forbidden", "Only its companion or the group owner can remove an iLander.");
+        agent = groupAgent(store, g.id, text(a.agent, "Pal", 128));
+      if (!agent) fail(404, "not_found", "This Pal is not in the group.");
+      if (agent.owner_id !== id && m.role !== "owner") fail(403, "forbidden", "Only its companion or the group owner can remove a Pal.");
       store.db.prepare("DELETE FROM group_agents WHERE group_id=? AND agent_id=?").run(g.id, agent.agent_id);
-      if (agent.owner_id !== id) notify(store, actor, agent.owner_id, "iLander removed from a group", `${agentNameOf(store, agent.owner_id)} was removed from “${g.name}”.`);
+      if (agent.owner_id !== id) notify(store, actor, agent.owner_id, "Pal removed from a group", `${agentNameOf(store, agent.owner_id)} was removed from “${g.name}”.`);
       return g.id;
     }
     case "group-agent-pause": {
       const g = group(store, a.id);
       member(store, g, id);
       const agent = groupAgent(store, g.id, store.row(id).agent_id);
-      if (!agent) fail(404, "not_found", "Your iLander is not in this group.");
+      if (!agent) fail(404, "not_found", "Your Pal is not in this group.");
       if (typeof a.paused !== "boolean") fail(400, "invalid_input", "Choose on or off.");
       store.db.prepare("UPDATE group_agents SET paused=? WHERE group_id=? AND agent_id=?").run(a.paused ? 1 : 0, g.id, agent.agent_id);
       return g.id;

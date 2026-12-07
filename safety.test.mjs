@@ -133,7 +133,7 @@ test("deleting an account: blockers, host protection, password, and anonymizatio
   assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM follows").get().n, 0);
   const kept = amy.bountyClaims.find((c) => c.id === claim.id);
   assert.equal(kept.status, "completed", "the poster's record stays");
-  assert.equal(kept.userName, "Deleted iLander");
+  assert.equal(kept.userName, "Deleted Pal");
   const raw = store.db.prepare("SELECT state_json,model_json FROM users WHERE id=?").get(ids.bo);
   assert.ok(!raw.state_json.includes("Bo"), "no personal profile left");
   assert.equal(raw.model_json, "{}");

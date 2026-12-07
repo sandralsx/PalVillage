@@ -17,6 +17,7 @@ import { groupDetail, groupMessages } from "./groups.mjs";
 import { adminOverview, resetPassword, setSuspended, clearPasswordFlag } from "./admin.mjs";
 import { createBackup, listBackups, restoreDrill } from "./backup.mjs";
 import { migrate } from "./migrations.mjs";
+import { readSessionCookie } from "./brand-compat.mjs";
 import { callModel, callGroupModel, callVisitorModel, callWorkModel, callCommunityModel, safeModelError, testModel, ModelError, modelErrorHints } from "./model.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -91,7 +92,7 @@ export function createApplication({
   clientDir = resolve(here, "client"),
   modelTimeoutMs = 45000,
   schedulerMs = 15000,
-  sessionCookieName = "island_session",
+  sessionCookieName = "palvillage_session",
   host = process.env.HOST || "127.0.0.1",
   appOrigin = process.env.APP_ORIGIN || "",
   stateTransport = process.env.STATE_TRANSPORT || "sse",
@@ -143,13 +144,6 @@ export function createApplication({
       ...headers,
     });
     res.end(JSON.stringify(data));
-  };
-  const token = (req) => {
-    const part = (req.headers.cookie || "")
-      .split(";")
-      .map((p) => p.trim())
-      .find((p) => p.startsWith(sessionCookieName + "="));
-    return part ? part.slice(sessionCookieName.length + 1) : "";
   };
   const cookie = (value) =>
     `${sessionCookieName}=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${value ? 604800 : 0}${network.origin?.protocol === "https:" ? "; Secure" : ""}`;
@@ -224,7 +218,7 @@ export function createApplication({
       .catch(() => {});
     return job;
   }
-  // A round's steps run one after another, so each iLander reads what the
+  // A round's steps run one after another, so each Pal reads what the
   // previous one wrote. A failed step does not stop the rest.
   async function runRound(steps) {
     for (const step of steps) await enqueue(step.userId, step.runId).catch(() => {});
@@ -363,9 +357,11 @@ export function createApplication({
         return res.end(req.method === "HEAD" ? undefined : bytes);
       }
       checkOrigin(req);
-      const sessionToken = token(req),
+      const incomingSession = readSessionCookie(req.headers.cookie, sessionCookieName),
+        sessionToken = incomingSession.token,
         id = store.sessionUser(sessionToken),
         route = `${req.method} ${url.pathname}`;
+      if (id && incomingSession.legacy) res.setHeader("Set-Cookie", cookie(sessionToken));
       if (route === "GET /api/health") return send(res, 200, { ok: true });
       if (req.method === "GET" && /^\/api\/invites\/[A-Za-z0-9_-]{1,64}$/.test(url.pathname)) {
         store.validateInvite(url.pathname.split("/").at(-1));

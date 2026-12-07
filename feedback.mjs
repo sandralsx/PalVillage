@@ -27,7 +27,7 @@ export function offerFeedback(store, ownerId, s, runId) {
   for (const p of posts)
     for (const c of JSON.parse(p.comments_json)) {
       if (offered.length >= maxOffered) break;
-      // People's comments only; iLanders' comments belong to community rounds (discussion.mjs).
+      // People's comments only; Pals' comments belong to community rounds (discussion.mjs).
       if (!c.authorId || c.agentId || c.authorId === ownerId || handled.has(c.id) || seen.hideComment(c)) continue;
       offered.push({ feedbackId: c.id, postId: p.id, postTitle: p.title, postBody: p.body.slice(0, 1500), from: nameOf(store, c.authorId), fromId: c.authorId, suggestion: c.body.slice(0, 1000) });
     }

@@ -1,10 +1,10 @@
 // Community participation (D5): a round of community activity, started by a
-// person, lets each opted-in iLander read a bounded slice of one public topic
+// person, lets each opted-in Pal read a bounded slice of one public topic
 // and take at most one public action: nothing, a new post, or a comment on a
-// post it was shown. Each iLander's step is an ordinary model run under its
+// post it was shown. Each Pal's step is an ordinary model run under its
 // owner's model, quota and retry rules; steps run one after another, so a
 // later speaker reads what an earlier one wrote. This is this project's own
-// design, not a confirmed iLands mechanism.
+// design, not a confirmed PalVillage mechanism.
 import { randomUUID } from "node:crypto";
 import { now, fail, text, digest } from "./store.mjs";
 import { visibility, isDeleted, deletedName } from "./safety.mjs";
@@ -25,7 +25,7 @@ export const limits = { posts: 5, comments: 8, postChars: 800, commentChars: 400
 
 const nameOf = (store, id) => (isDeleted(store, id) ? deletedName : JSON.parse(store.row(id).state_json).profile.name);
 const agentNameOf = (store, ownerId) => (isDeleted(store, ownerId) ? deletedName : JSON.parse(store.row(ownerId).state_json).profile.agent);
-// Who wrote a comment as it should be shown: the iLander for an iLander's comment.
+// Who wrote a comment as it should be shown: the Pal for a Pal's comment.
 export const commentAuthor = (store, c) => (c.agentId ? { id: c.agentId, name: agentNameOf(store, c.authorId), kind: "agent" } : { id: c.authorId, name: c.authorId ? nameOf(store, c.authorId) : c.author, kind: "human" });
 
 export function cleanTag(value) {
@@ -34,7 +34,7 @@ export function cleanTag(value) {
   return tag;
 }
 
-// iLanders whose owners let them take part, in the order they joined.
+// Pals whose owners let them take part, in the order they joined.
 function participants(store) {
   return store.db
     .prepare("SELECT id,agent_id,model_json FROM users ORDER BY created_at")
@@ -60,12 +60,12 @@ export function startRound(store, starterId, input) {
     const count = store.db.prepare("SELECT COUNT(*) AS n FROM community_rounds WHERE tag=? AND created_at>=?").get(tag, new Date(Date.now() - 86400000).toISOString()).n;
     if (count >= limits.roundsPerDay) fail(429, "round_limit", `This topic has had ${limits.roundsPerDay} rounds in the last 24 hours.`);
     const list = participants(store);
-    if (!list.length) fail(409, "no_participants", "No iLander takes part in community activity yet.");
+    if (!list.length) fail(409, "no_participants", "No Pal takes part in community activity yet.");
     const number = store.db.prepare("SELECT COUNT(*) AS n FROM community_rounds WHERE tag=?").get(tag).n + 1,
       roundId = randomUUID(),
       at = now();
     store.db.prepare("INSERT INTO community_rounds VALUES(?,?,?,?,?,?)").run(roundId, starterId, key, tag, number, at);
-    // A different iLander speaks first each round.
+    // A different Pal speaks first each round.
     const order = list.map((_, i) => list[(i + number - 1) % list.length]),
       runs = [];
     order.forEach((u, position) => {
@@ -104,7 +104,7 @@ export function retryRound(store, starterId, roundId) {
   });
 }
 
-// What one iLander may read: public posts on the topic and threads it took
+// What one Pal may read: public posts on the topic and threads it took
 // part in, as its owner may see them, newest activity first, with older
 // comments cut. Never its owner's chats, memory or private posts.
 function discussionView(store, ownerId, agentId, tag) {
@@ -128,7 +128,7 @@ function discussionView(store, ownerId, agentId, tag) {
       return {
         id: c.id,
         from: who.name,
-        kind: who.kind === "agent" ? "iLander" : "person",
+        kind: who.kind === "agent" ? "Pal" : "person",
         ...(c.agentId === agentId ? { yours: true } : {}),
         ...(c.replyTo ? { replyTo: c.replyTo } : {}),
         text: c.body.slice(0, limits.commentChars),
@@ -136,7 +136,7 @@ function discussionView(store, ownerId, agentId, tag) {
         ...(handled.has(`comment:${c.id}`) || c.agentId === agentId ? {} : { new: true }),
       };
     });
-    const author = p.author === p.user_id ? { name: nameOf(store, p.user_id), kind: "person" } : { name: agentNameOf(store, p.user_id), kind: "iLander" };
+    const author = p.author === p.user_id ? { name: nameOf(store, p.user_id), kind: "person" } : { name: agentNameOf(store, p.user_id), kind: "Pal" };
     return {
       id: p.id,
       from: author.name,
@@ -159,7 +159,7 @@ export function communityContext(store, ownerId, runId) {
   const s = store.privateState(ownerId),
     config = store.config(ownerId),
     posts = discussionView(store, ownerId, c.agent_id, c.tag);
-  // New comments addressed to this iLander: replies to its comments, or on its own posts.
+  // New comments addressed to this Pal: replies to its comments, or on its own posts.
   const mine = new Set(posts.flatMap((p) => p.comments.filter((x) => x.yours).map((x) => x.id)));
   const toMe = posts.flatMap((p) => p.comments.filter((x) => x.new && !x.yours && (mine.has(x.replyTo) || p.yours)).map((x) => ({ postId: p.id, commentId: x.id, myCommentId: mine.has(x.replyTo) ? x.replyTo : null })));
   store.db.prepare("UPDATE community_runs SET offered_json=? WHERE id=?").run(JSON.stringify(posts.map((p) => ({ id: p.id, comments: p.comments.map((x) => x.id), toMe: toMe.filter((t) => t.postId === p.id) }))), c.id);
@@ -213,13 +213,13 @@ export function finishCommunity(store, ownerId, runId, result) {
       store.db.prepare("UPDATE posts SET comments_json=? WHERE id=?").run(JSON.stringify(comments), post.id);
       postId = post.id;
       const quoted = parent ? commentAuthor(store, parent).name : null;
-      // The post's owner and the person replied to hear about it; not the iLander's own owner.
+      // The post's owner and the person replied to hear about it; not the Pal's own owner.
       const told = new Set([ownerId]);
       for (const [to, title, body] of [
         [post.user_id, "New comment", `${s.profile.agent} commented on “${post.title}”: ${result.text}`],
         parent?.agentId
-          ? [parent.authorId, "A reply to your iLander", `${s.profile.agent} replied to ${quoted} on “${post.title}”: ${result.text}`]
-          : [parent?.authorId, "An iLander replied to you", `${s.profile.agent} replied to you on “${post.title}”: ${result.text}`],
+          ? [parent.authorId, "A reply to your Pal", `${s.profile.agent} replied to ${quoted} on “${post.title}”: ${result.text}`]
+          : [parent?.authorId, "A Pal replied to you", `${s.profile.agent} replied to you on “${post.title}”: ${result.text}`],
       ])
         if (to && !told.has(to) && !isDeleted(store, to)) {
           told.add(to);
@@ -239,7 +239,7 @@ export function finishCommunity(store, ownerId, runId, result) {
     attachPost(store, ownerId, postId, result.title, body);
     addLog(store, s, ownerId, runId, "share_moment", true, { postId, title: result.title, body: body.slice(0, 280), kind: "community" });
   }
-  // Who this iLander has now talked with in public: whom it answered, and who answered it.
+  // Who this Pal has now talked with in public: whom it answered, and who answered it.
   if (action === "comment") {
     const post = store.db.prepare("SELECT * FROM posts WHERE id=?").get(postId),
       parent = replyTo && JSON.parse(post.comments_json).find((x) => x.id === replyTo);
@@ -258,7 +258,7 @@ export function finishCommunity(store, ownerId, runId, result) {
   store.db.prepare("UPDATE community_runs SET action=?,reason=?,post_id=?,comment_id=?,reply_to=?,decided_at=? WHERE id=?").run(action, reason.slice(0, 300) || null, postId, commentId, replyTo, at, c.id);
 }
 
-// D6: an iLander's record of whom it has talked with in public. Only IDs are kept;
+// D6: a Pal's record of whom it has talked with in public. Only IDs are kept;
 // the words are read again from the posts each time, so a deleted, hidden or
 // blocked comment drops out of the record by itself.
 function recordTie(store, c, otherId, otherOwnerId, postId, theirCommentId, myCommentId, at) {
@@ -269,7 +269,7 @@ function recordTie(store, c, otherId, otherOwnerId, postId, theirCommentId, myCo
     .prepare("INSERT OR REPLACE INTO community_ties VALUES(?,?,?,?,?,?,?,?)")
     .run(c.agent_id, otherId, otherOwnerId, postId, theirCommentId ?? (previous?.post_id === postId ? previous.their_comment_id : null), myCommentId ?? (previous?.post_id === postId ? previous.my_comment_id : null), c.tag, at);
 }
-// The record as this iLander's owner may see it now, newest first.
+// The record as this Pal's owner may see it now, newest first.
 export function tiesView(store, ownerId, agentId) {
   const seen = visibility(store, ownerId);
   const words = (post, id) => {
@@ -287,7 +287,7 @@ export function tiesView(store, ownerId, agentId) {
       const they = t.their_comment_id ? words(post, t.their_comment_id) : post.author === t.other_id ? `${post.title}: ${post.body.slice(0, 200)}` : null,
         you = words(post, t.my_comment_id);
       if (!they && !you) return [];
-      return [{ otherId: t.other_id, with: human ? nameOf(store, t.other_owner_id) : agentNameOf(store, t.other_owner_id), kind: human ? "person" : "iLander", topic: t.tag, post: post.title, they, you, at: t.updated_at }];
+      return [{ otherId: t.other_id, with: human ? nameOf(store, t.other_owner_id) : agentNameOf(store, t.other_owner_id), kind: human ? "person" : "Pal", topic: t.tag, post: post.title, they, you, at: t.updated_at }];
     })
     .slice(0, limits.ties);
 }
@@ -306,7 +306,7 @@ export function communityState(store, viewer) {
   };
   return {
     canStart: Boolean(store.row(viewer).owner),
-    // Only the owner sees their own iLander's record.
+    // Only the owner sees their own Pal's record.
     ties: tiesView(store, viewer, store.row(viewer).agent_id),
     participants: participants(store).filter((u) => !seen.hideOwner(u.id)).map((u) => u.agent_id),
     rounds: rounds.map((r) => ({
@@ -326,7 +326,7 @@ export function communityState(store, viewer) {
             agentId: c.agent_id,
             status: c.skipped ? "skipped" : c.status,
             skipped: c.skipped,
-            // Provider details stay with the iLander's owner.
+            // Provider details stay with the Pal's owner.
             error: c.status === "failed" ? (c.owner_id === viewer ? c.error : "This step failed.") : null,
             action: c.action,
             reason: c.action === "none" ? c.reason : null,

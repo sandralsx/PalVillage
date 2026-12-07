@@ -1,4 +1,4 @@
-# Independent iLands verification · 2026-10-18
+# Independent 参考应用 verification · 2026-10-18
 
 ## Invitation page
 
@@ -22,5 +22,5 @@
 
 ## Limits
 
-- The installed app could not be safely brought to Home because app selection exposed two iLands bundle entries and no reliable target window.
+- The installed app could not be safely brought to Home because app selection exposed two 参考应用 bundle entries and no reliable target window.
 - No `rea` MCP tool was exposed in this session. Existing evidence is under `../evidence/phase5/agent-chat/` and `../evidence/phase5/referral/`; this report does not claim fresh REA runtime capture.

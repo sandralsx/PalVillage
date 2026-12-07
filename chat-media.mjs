@@ -1,5 +1,5 @@
 // Photos, text files and voice messages in a person's chat with their own
-// iLander (reconstruction/MEDIA-I18N-DESIGN.md §3–4, evidence/phase15).
+// Pal (reconstruction/MEDIA-I18N-DESIGN.md §3–4, evidence/phase15).
 // Uploads go through POST /api/uploads; a message binds them, and only the
 // owner can read them back.
 import { randomUUID } from "node:crypto";
@@ -126,7 +126,7 @@ export function modelInput(store, message, latest) {
 
 // OpenAI-compatible speech to text: POST {base}/audio/transcriptions.
 export async function transcribe(config, { bytes, mime, language }, { timeoutMs = 45000 } = {}) {
-  const boundary = "ilands" + randomUUID().replace(/-/g, "");
+  const boundary = "palvillage" + randomUUID().replace(/-/g, "");
   const ext = { "audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "m4a", "audio/mpeg": "mp3", "audio/wav": "wav" }[mime] || "webm";
   const field = (name, value) => Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`);
   const body = Buffer.concat([

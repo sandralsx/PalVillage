@@ -1,7 +1,7 @@
 import qrcode from './vendor/qrcode.js';
 import { characterOf } from './characters.js';
 
-const cacheKey = 'ilands.pendingInviteCode.v1';
+const cacheKey = 'palvillage.pendingInviteCode.v1';
 const lifetime = 7 * 86400000;
 const validCode = code => typeof code === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(code);
 
@@ -69,5 +69,5 @@ export async function downloadInvitation({url,code,character}) {
   for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(qr.isDark(y,x))context.fillRect(qrImage.x+(x+4)*scale,qrImage.y+(y+4)*scale,scale+.08,scale+.08);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if (!blob) throw new Error('Your poster could not be saved. Please try again.');
-  const link=document.createElement('a');const objectURL=URL.createObjectURL(blob);link.href=objectURL;link.download=`ilands-invite-${code}.png`;link.click();setTimeout(()=>URL.revokeObjectURL(objectURL),10000);
+  const link=document.createElement('a');const objectURL=URL.createObjectURL(blob);link.href=objectURL;link.download=`palvillage-invite-${code}.png`;link.click();setTimeout(()=>URL.revokeObjectURL(objectURL),10000);
 }

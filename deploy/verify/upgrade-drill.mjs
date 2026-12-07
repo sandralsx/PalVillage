@@ -15,11 +15,11 @@ import { Stack, chat, counts, docker, fingerprint, repoDir, seedWorld, step, tra
 // 4cb269e: the code base of this roadmap. 5aa14a4: last commit on the old origin.
 // e8321cd: before backups and schema versions existed.
 const commits = process.argv.slice(2).length ? process.argv.slice(2) : ["4cb269e", "5aa14a4", "e8321cd"];
-const current = `ilands-independent:drill-${process.pid}`;
+const current = `palvillage:drill-${process.pid}`;
 
 function buildOldRelease(commit) {
-  const folder = mkdtempSync(join(tmpdir(), "ilands-old-release-")),
-    tag = `ilands-independent:old-${commit}-${process.pid}`;
+  const folder = mkdtempSync(join(tmpdir(), "palvillage-old-release-")),
+    tag = `palvillage:old-${commit}-${process.pid}`;
   try {
     execSync(`git -C "${repoDir}" archive ${commit} | tar -x -C "${folder}"`, { stdio: "pipe" });
     cpSync(join(repoDir, "Dockerfile"), join(folder, "Dockerfile"));
@@ -66,8 +66,8 @@ async function failedRelease(stack, world, label, scratch, expected) {
 
 async function drill(commit, scratch) {
   const label = commit,
-    stack = new Stack("ilands-drill"),
-    second = new Stack("ilands-drill-new-host"),
+    stack = new Stack("palvillage-drill"),
+    second = new Stack("palvillage-drill-new-host"),
     oldImage = buildOldRelease(commit);
   try {
     stack.up(oldImage);
@@ -139,7 +139,7 @@ async function drill(commit, scratch) {
   }
 }
 
-const scratch = mkdtempSync(join(tmpdir(), "ilands-drill-"));
+const scratch = mkdtempSync(join(tmpdir(), "palvillage-drill-"));
 try {
   docker("build", "-q", "-t", current, repoDir);
   step("current release built", current);

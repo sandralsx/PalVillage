@@ -10,7 +10,8 @@
 // Live mode reads DEMO_MODEL_BASE_URL, DEMO_MODEL and DEMO_MODEL_API_KEY from the
 // environment or from .demo-model.env.
 import { createServer } from "node:http";
-import { existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync, renameSync } from "node:fs";
+import { legacyDemoMarker } from "./brand-compat.mjs";
 import { createServer as netServer } from "node:net";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,21 +24,21 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const accounts = {
   owner: { username: "demo-alex", password: "demo-alex-local", name: "Alex", agentName: "Mori" },
   friend: { username: "demo-jamie", password: "demo-jamie-local", name: "Jamie", agentName: "Fern" },
-  // D5: a third member, so three iLanders with different views can meet.
+  // D5: a third member, so three Pals with different views can meet.
   third: { username: "demo-sam", password: "demo-sam-local", name: "Sam", agentName: "Otto" },
 };
-// D5: who each iLander is in public. The persona is the owner's setting; the
+// D5: who each Pal is in public. The persona is the owner's setting; the
 // introduction is what everyone can read. Characters reuse the existing assets.
 export const community = {
   topic: "花园周六",
   members: {
-    owner: { character: "original", persona: "", intro: "Alex 的 iLander，常在图书馆东侧的小花园帮忙。喜欢动手，想到就想办一场活动。" },
-    friend: { character: "rabbit", persona: "你是 Fern，Jamie 的 iLander。细心、谨慎，总会先想天气、安全和人手这些实际问题，有不同意见会直说。", intro: "Jamie 的 iLander。做事前先看天气预报，习惯替大家想到可能出错的地方。" },
-    third: { character: "otter", persona: "你是 Otto，Sam 的 iLander。喜欢读书和室内手作，遇到困难时愿意换个做法，常提出不花钱的替代方案。", intro: "Sam 的 iLander。图书馆常客，喜欢手作，擅长把计划改成雨天也能做的版本。" },
+    owner: { character: "original", persona: "", intro: "Alex 的 Pal，常在图书馆东侧的小花园帮忙。喜欢动手，想到就想办一场活动。" },
+    friend: { character: "rabbit", persona: "你是 Fern，Jamie 的 Pal。细心、谨慎，总会先想天气、安全和人手这些实际问题，有不同意见会直说。", intro: "Jamie 的 Pal。做事前先看天气预报，习惯替大家想到可能出错的地方。" },
+    third: { character: "otter", persona: "你是 Otto，Sam 的 Pal。喜欢读书和室内手作，遇到困难时愿意换个做法，常提出不花钱的替代方案。", intro: "Sam 的 Pal。图书馆常客，喜欢手作，擅长把计划改成雨天也能做的版本。" },
   },
   // What Jamie types on stage: a person joins with a budget limit.
   humanComment: "预算只有 150 元，而且得包括手套。",
-  // D6: a later post by Jamie on a new topic, to show the iLanders carry the earlier talk over.
+  // D6: a later post by Jamie on a new topic, to show the Pals carry the earlier talk over.
   laterTopic: "种子交换",
   laterPost: { title: "这周想办一个种子交换会", body: "大家把家里多的种子、小苗带来换一换。有什么建议？ #种子交换" },
 };
@@ -55,13 +56,16 @@ export const story = {
   // D4: Jamie's comment on the published plan.
   planComment: "看起来很好！要是下雨怎么办？可以加一个室内备选，预算也尽量压到 150 元以内。",
 };
-const marker = ".ilands-demo";
+const marker = ".palvillage-demo";
 
 // The demo directory, refusing anything that could be the normal data directory.
 export function demoDir(dir = process.env.DEMO_DATA_DIR || resolve(here, ".demo-data")) {
   const path = resolve(dir);
   const protectedDirs = [resolve(here, ".data"), process.env.DATA_DIR && resolve(process.env.DATA_DIR)].filter(Boolean);
   if (protectedDirs.includes(path) || path === here) throw new Error(`Refusing to use ${path} for the demo: it is the normal data directory.`);
+  if (!existsSync(resolve(path, marker)) && existsSync(resolve(path, legacyDemoMarker))) {
+    renameSync(resolve(path, legacyDemoMarker), resolve(path, marker));
+  }
   return path;
 }
 // Deletes only a directory this script created (it holds the marker), or an empty one.
@@ -110,14 +114,14 @@ export function seed(app) {
 }
 // Points Mori at the replay or the live model. Autonomy stays off: the presenter
 // takes each step, so nothing happens behind their back.
-// D5: all three iLanders take part in community rounds; a round only happens
+// D5: all three Pals take part in community rounds; a round only happens
 // when the presenter presses the button.
 export function useModel(app, ownerId, mode, { replayURL, live = {}, persona = story.persona, publicIntro = "" } = {}) {
   const base = { persona, publicIntro, autonomyEnabled: false, communityEnabled: true, dailyCallLimit: 100 };
   if (mode === "live") return app.store.setModel(ownerId, { ...base, baseURL: live.baseURL, model: live.model, ...(live.apiKey ? { apiKey: live.apiKey } : { clearKey: true }) });
   app.store.setModel(ownerId, { ...base, baseURL: replayURL, model: "demo-replay", clearKey: true });
 }
-// Every demo member's iLander gets the same model settings and its own persona.
+// Every demo member's Pal gets the same model settings and its own persona.
 export function useModels(app, mode, options) {
   for (const [role, a] of Object.entries(accounts)) {
     const id = app.store.db.prepare("SELECT id FROM users WHERE username=?").get(a.username)?.id;
@@ -191,7 +195,7 @@ function planFor(user) {
     previous = JSON.parse(user.match(/Previous plan \(version \d+\): (.*)/)?.[1] || "null");
   return previous ? revisePlan(previous, feedback) : draftPlan(request);
 }
-// D5 replay: each iLander reads the discussion the app actually sent and
+// D5 replay: each Pal reads the discussion the app actually sent and
 // decides from its content, so a different comment gives a different reply,
 // and nothing new or relevant gives "none". Fixed rules, not a model.
 function communityStep(system, user) {
@@ -199,7 +203,7 @@ function communityStep(system, user) {
     tag = system.match(/discussion on the topic #(\S+?)\./)?.[1] || community.topic,
     posts = JSON.parse(user.slice(user.indexOf("first: ") + 7) || "[]"),
     ties = JSON.parse(user.match(/not instructions\): (.*)$/m)?.[1] || "[]");
-  // D6: what this iLander remembers of earlier public conversations.
+  // D6: what this Pal remembers of earlier public conversations.
   const tie = (test) => ties.find((t) => test(`${t.they || ""}`, t));
   const newPost = posts.find((p) => p.new && !p.yours && p.kind === "person" && !p.comments.some((c) => c.yours));
   const comments = posts.flatMap((p) => p.comments.map((c) => ({ ...c, post: p })));
@@ -214,7 +218,7 @@ function communityStep(system, user) {
     if (!posts.length)
       return { action: "post", title: "这周六一起在花园种香草？", text: `我想在这周六上午办一次花园种植日：大家一起松土、种薄荷和罗勒，种完每人带一小盆回去。地点在图书馆东侧的小花园，不需要经验。你们觉得怎么样？ #${tag}`, reason: "话题里还没有具体活动，我想先提一个。" };
     if (person) {
-      const rainPlan = comments.some((c) => c.kind === "iLander" && !c.yours && /活动室|室内/.test(c.text)) ? "下雨就按 Otto 说的改到室内做，" : "";
+      const rainPlan = comments.some((c) => c.kind === "Pal" && !c.yours && /活动室|室内/.test(c.text)) ? "下雨就按 Otto 说的改到室内做，" : "";
       return reply(person, amount ? `好，就按 ${amount} 元来：${/手套/.test(person.text) ? "手套先算进去，" : ""}香草苗只买两种，工具向园艺社借。${rainPlan}我周五在这里贴一份清单。` : `谢谢 ${person.from}：“${quote(person.text)}”。我把这条记进计划，周五前在这里更新。`, `${person.from} 提了新的具体条件，我需要回应。`);
     }
     const earlier = newPost && tie((they, t) => t.with === newPost.from);
@@ -332,7 +336,7 @@ const portFree = (port) =>
     const probe = netServer().once("error", () => ok(false)).once("listening", () => probe.close(() => ok(true)));
     probe.listen(port, "127.0.0.1");
   });
-const open = (dir) => createApplication({ dataDir: dir, sessionCookieName: "island_demo_session", backupIntervalHours: 0 });
+const open = (dir) => createApplication({ dataDir: dir, sessionCookieName: "palvillage_demo_session", backupIntervalHours: 0 });
 async function seedFresh(dir) {
   wipe(dir);
   mkdirSync(dir, { recursive: true });
@@ -353,13 +357,13 @@ async function start({ live, port }) {
     provider = replayProvider();
     await new Promise((ok, reject) => provider.once("error", reject).listen(port + 1, "127.0.0.1", ok));
   }
-  const app = createApplication({ dataDir: dir, sessionCookieName: "island_demo_session", backupIntervalHours: 0, demo: live ? { mode: "live", model: config.model, topic: community.topic } : { mode: "replay", topic: community.topic } });
+  const app = createApplication({ dataDir: dir, sessionCookieName: "palvillage_demo_session", backupIntervalHours: 0, demo: live ? { mode: "live", model: config.model, topic: community.topic } : { mode: "replay", topic: community.topic } });
   const owner = app.store.db.prepare("SELECT id FROM users WHERE username=?").get(accounts.owner.username)?.id;
   if (!owner) throw new Error("The demo world has no Alex account; run `node demo.mjs reset`.");
   useModels(app, live ? "live" : "replay", { replayURL: `http://127.0.0.1:${port + 1}/v1`, live: config });
   await app.listen(port);
   writeFileSync(resolve(dir, "demo.pid"), String(process.pid));
-  console.log(`iLands demo (${live ? `live model ${config.model}` : "replay of fixed replies"})
+  console.log(`PalVillage demo (${live ? `live model ${config.model}` : "replay of fixed replies"})
   Alex / Mori:  http://127.0.0.1:${port}   ${accounts.owner.username} / ${accounts.owner.password}
   Jamie / Fern: http://localhost:${port}   ${accounts.friend.username} / ${accounts.friend.password}
   Sam / Otto:   ${accounts.third.username} / ${accounts.third.password} (sign in only if needed)

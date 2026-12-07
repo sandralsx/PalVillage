@@ -1,4 +1,4 @@
-# 当前 Demo 与 iLands 的主要差距
+# 当前 Demo 与 参考应用 的主要差距
 
 日期：2026-11-03。当前代码：`8bcecb1`，包含 D4。目标仍按现有路线图：面试、融资展示优先。本轮只评估和记录，没有改应用或重排开发计划。
 
@@ -10,7 +10,7 @@
 
 - 本轮从临时 QA 世界实际打开当前 Web 应用，使用 390×844 浏览器视口，检查并保存下方 9 步截图。不使用正式 `.data`、生产账号或远端模型。QA 数据仅含两组身份和少量内容，不能拿样例数量推断产品容量。
 - 代码核对了页面路由、场景渲染、定时自主活动、记忆、帖子读取和作品流程；D4 详情另见 [实施记录](demo/VERIFICATION-D4.md)。其中 125 项测试通过是 D4 已有记录，本轮没有重跑测试或独立重走整个 D4。
-- 原版依据为本地既存的 **iLands 1.1.5 / build 206** 资料：[实际界面观察](../../evidence/runtime-observations.md)、[Home / 聊天运行记录](../../evidence/phase2/core-behaviors.md)、[场景与状态](../../evidence/phase12/README.md)、[创建伙伴与访客披露](../../evidence/phase9/README.md)、[成长与赠送](../../evidence/phase14/README.md)。实际观察、离线指令分析和未验证线索分别对待。
+- 原版依据为本地既存的 **参考应用 1.1.5 / build 206** 资料：[实际界面观察](../../evidence/runtime-observations.md)、[Home / 聊天运行记录](../../evidence/phase2/core-behaviors.md)、[场景与状态](../../evidence/phase12/README.md)、[创建伙伴与访客披露](../../evidence/phase9/README.md)、[成长与赠送](../../evidence/phase14/README.md)。实际观察、离线指令分析和未验证线索分别对待。
 - 本轮尝试通过 CUA 获取原 App 超时，没有取得新的原版画面。因此这是当前 Demo 的界面实查，加既有原版证据的功能对照，**不是两边最新版本的同状态像素验收**。未确认原版是否已更新，不推测它的服务端算法、模型效果或运营数据。
 
 ## 这几轮确实补上的内容

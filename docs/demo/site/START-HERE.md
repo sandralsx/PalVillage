@@ -1,4 +1,4 @@
-# A Living World · 演示包
+# PalVillage · 演示包
 
 打开 **index.html** 就是项目首页，三段影片、原理、架构和现状都在里面，不联网也能看。
 
@@ -6,9 +6,9 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `films/A-Living-World-main.mp4` | 主片：记住一句话 → 自己写第一版 → Jamie 留言 → Mori 改了 → 前后对照 |
-| `films/A-Living-World-talent.mp4` | 加演：在“才能”里写活动方案，发到世界，照着 Jamie 的留言写出第 2 版，帖子跟着更新 |
-| `films/A-Living-World-full-run.mp4` | 备用完整录屏：没剪辑，中间故意失败一次再重试 |
+| `films/PalVillage-main.mp4` | 主片：记住一句话 → 自己写第一版 → Jamie 留言 → Mori 改了 → 前后对照 |
+| `films/PalVillage-talent.mp4` | 加演：在“才能”里写活动方案，发到世界，照着 Jamie 的留言写出第 2 版，帖子跟着更新 |
+| `films/PalVillage-full-run.mp4` | 备用完整录屏：没剪辑，中间故意失败一次再重试 |
 | `films/*.srt` / `*.vtt` | 中英字幕文件。画面里已经有中英字幕，MP4 里也带两条字幕轨 |
 | `films/poster.jpg` | 封面 |
 | `docs/ENGINEERING.md` + `docs/architecture.svg` | 工程说明、架构和数据流、两次排障 |
@@ -34,7 +34,7 @@
 - 影片是真实应用的录屏，用演示账号在本机跑。模型回复是**固定回复回放**，看不出实时模型写得怎么样。实时模型还没验证。
 - “走一步”是演示者手动触发的，平时按设定的间隔自动运行。
 - 修改是因为留言放进了上下文，不是训练了模型。
-- 产品形态参考了一款已有的 AI 伙伴应用；代码是自己重写的，留言驱动的修改和作品版本是自己设计的。录片时，录制用的浏览器替换了参考应用的品牌字样、隐藏了它的插图；*A Living World* 是工作标题，伙伴形象是本项目新生成的角色。
+- 产品形态参考了一款已有的 AI 伙伴应用；代码是自己重写的，留言驱动的修改和作品版本是自己设计的。录片时，录制用的浏览器替换了参考应用的品牌字样、隐藏了它的插图；*PalVillage* 是工作标题，伙伴形象是本项目新生成的角色。
 - 没有用户、留存或收入数据。
 
 ## 重新生成
@@ -49,4 +49,4 @@ node tools/film/record.mjs main && node tools/film/record.mjs talent && node too
 node tools/film/package.mjs
 ```
 
-打包脚本只会替换它自己生成的文件夹（里面有 `.a-living-world-package`），拒绝源码目录和其他非空目录，打包前会检查包里所有本地链接。
+打包脚本只会替换它自己生成的文件夹（里面有 `.palvillage-package`），拒绝源码目录和其他非空目录，打包前会检查包里所有本地链接。

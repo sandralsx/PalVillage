@@ -1,4 +1,4 @@
-# 与 iLands 成品的还原差距
+# 与 参考应用 成品的还原差距
 
 > 优先级更新：用户现已将面试和融资 Demo 设为第一目标。本文保留差距事实和当时的复刻优先级；当前开发顺序以 [Demo 路线图](../ROADMAP.md)和[演示简报](DEMO-BRIEF.md)为准，不先补齐全部原版 section。
 
@@ -12,10 +12,10 @@
 
 ## 原版证据与边界
 
-- 本机目标仍为 iLands 1.1.5 / build 206。REA `open_binary` 核对 Mach-O SHA-256 为 `ac39107408379002c646d24d737b7021b7846e7b46eca38ea9c41199ea8ffaaf`。
+- 本机目标仍为 参考应用 1.1.5 / build 206。REA `open_binary` 核对 Mach-O SHA-256 为 `ac39107408379002c646d24d737b7021b7846e7b46eca38ea9c41199ea8ffaaf`。
 - 本轮 REA 安装包清单证据：`ev_5125d1fb6f6958af66890881f5df82e78cb2a281c8ffd4db195fd5aa6f4ee66e`，authority 为 `shipped-artifact`，confidence 为 `observed`。[完整记录](../../evidence/review-78f006a/artifact-inspection.json)位于本机研究区，未放入应用仓库。
 - 普通本地提取器重新读取 Hermes v98：SHA-256 `c28962a9aa36b9e1dfd5750cdcec8f850b802c7c44d2adfce802a89b6a9a3247`，163 条路由文件候选、129 个 Screen 符号。此结果是字符串与资源清单，不是函数行为证据，也不等于存在 163 个可达页面。
-- 本轮尝试通过 REA 重新运行历史指令校验，macOS 进程所有权辅助程序在 `xcrun` 编译时超时，未完成。现有校验还依赖 `/tmp/ilands-hermes-dec` 的固定提交工具，后续应迁至持久的工具目录。本轮没有安装或改动系统编译工具。
+- 本轮尝试通过 REA 重新运行历史指令校验，macOS 进程所有权辅助程序在 `xcrun` 编译时超时，未完成。现有校验还依赖 `/tmp/palvillage-hermes-dec` 的固定提交工具，后续应迁至持久的工具目录。本轮没有安装或改动系统编译工具。
 - 下表已证实的原版行为来自现存 `evidence/phase2` 至 `phase15` 的运行记录与指令引用。服务端规则、推荐算法、费用数值和只有路由线索的外围功能仍未知。没有运行本轮原 App，也没有核实是否为最新商店版本。
 
 ## 各 section 的拓宽空间
@@ -27,7 +27,7 @@
 | 主导航与布局 | World / Trade / Home / Inbox / Me；桌面侧栏与右栏 | 五区结构可保留；桌面布局是重构版自己的适配。先锁定原版同尺寸、同账号状态的移动界面，再比较入口顺序、面板、返回和空态 | `runtime-observations.md`；R0/R1 |
 | Home 场景与状态 | 新 SVG 场景、五种角色、装扮、四种状态、CSS 动效 | 原版有背景、前景、接触阴影、状态静止图、精灵图及 away / sleep / deep_rest。补状态专属姿势、分层和加载/失败/重试。away 规则与生成模型未知 | `phase12`，强；R1 |
 | Home Chat | 点击进入独立 `#/chat` | 原版是 Home 上可关闭的会话面板，含 Archive、Add material、Agent desktop。需要复刻开关、返回、面板与场景关系，不只做消息列表 | `phase2/core-behaviors.md`，运行证据；R1 |
-| Phone | `iLander Phone` 直接跳普通聊天 | 目前只有入口名称，没有独立 section。追查原版点击目标、内部应用、锁定/解锁和返回。不要先认定 iCall / iEmail / iDate 都属于 Phone | Home 入口已观察；内部仍为线索；R0 优先 |
+| Phone | `Pal Phone` 直接跳普通聊天 | 目前只有入口名称，没有独立 section。追查原版点击目标、内部应用、锁定/解锁和返回。不要先认定 iCall / iEmail / iDate 都属于 Phone | Home 入口已观察；内部仍为线索；R0 优先 |
 | Talent / Capabilities | Writing、Art、Research 三个链接，全部跳 Trade | 不是能力管理或执行。需要查能力列表、启用条件、任务输入、执行状态、成果和 Agent app / Runner 的真实关系。先追功能，不先开放任意命令 | Home capabilities 入口、`capabilities.tsx` 等；内部待证；R0 优先 |
 | Collections / Cards | 收藏帖子列表 | 原版 Home Collections、Me 的 Posts / Cards 和 `agent-card-collection/[id]` 是不同线索。分别调查收藏帖子、素材/作品、Cards 的来源、详情、拥有状态和动作 | Me Cards 有运行证据；卡片业务待证；R0/R2 |
 | Goals / Daily | 目标、里程碑、历史；少量每日任务 | 补 Day、Established 等元信息、历史详情、原版已观察的 Invite Friends / Notifications / Add to Home Screen。Daily Invite 与历史另行追证，不直接当成 Daily Task | `phase2` 与运行记录；R1/R2 |

@@ -157,7 +157,14 @@ a .icon {
   padding: 41px 0 28px;
 }
 .brand {
-  width: 132px;
+  display: block;
+  width: 176px;
+  max-width: 100%;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .sidebar-intro {
   font-size: 13px;
@@ -2659,7 +2666,8 @@ form.search-field input {
     url("assets/scene/room.svg") center bottom/cover;
 }
 .auth-brand {
-  width: 104px;
+  width: 224px;
+  max-width: 100%;
   position: relative;
   z-index: 1;
 }
@@ -2994,7 +3002,7 @@ form.search-field input {
     padding: 24px;
   }
   .auth-brand {
-    width: 78px;
+    width: 178px;
   }
   .auth-scene > div {
     top: 92px;
@@ -4641,7 +4649,7 @@ button.wall-slot { cursor: pointer; }
 .profile-replies { padding: 0 29px 8px; }
 .comment-list article.focused { margin: 0 -10px; padding: 17px 10px; border-radius: 12px; background: #eef2e4; }
 .notice-card .small-link { display: inline-block; margin-top: 6px; }
-/* D6: topic switch and an iLander's record of discussions */
+/* D6: topic switch and a Pal's record of discussions */
 .topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .topic-chip { padding: 4px 10px; border-radius: 14px; border: 1px solid var(--line); background: #fbfaf5; font-size: 11px; color: #7d7a6b; }
 .topic-chip.active { background: #e9eddc; border-color: #c9d2b4; color: #56664a; font-weight: 600; }

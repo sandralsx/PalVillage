@@ -334,7 +334,7 @@ test("a model that cannot see photos is told so, its reply is marked, and failur
   await w.send({ text: "Second photo", media: [await w.photo()], clientRequestId: "refuse-req-003" });
   const failed = (await w.idle()).visitorThreads[0].messages.at(-1);
   assert.equal(failed.status, "failed");
-  assert.equal(failed.error, "This iLander couldn't reply. You can try again.");
+  assert.equal(failed.error, "This Pal couldn't reply. You can try again.");
   assert.equal(failed.imagesSkipped, false);
   assert.ok(!JSON.stringify(await w.state(w.visitor)).includes("PROVIDER-DETAIL"));
   down = false;

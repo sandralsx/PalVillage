@@ -13,9 +13,9 @@ const here = dirname(fileURLToPath(import.meta.url)),
   root = resolve(here, "../.."),
   film = join(root, "output/film"),
   docs = join(root, "docs/demo"),
-  marker = ".a-living-world-package";
+  marker = ".palvillage-package";
 const args = process.argv.slice(2);
-const out = resolve(args.includes("--out") ? args[args.indexOf("--out") + 1] : join(root, "../../deliverables/a-living-world-demo"));
+const out = resolve(args.includes("--out") ? args[args.indexOf("--out") + 1] : join(root, "../../deliverables/palvillage-demo"));
 const fail = (message) => {
   console.error(message);
   process.exit(1);
@@ -51,7 +51,7 @@ const ffmpeg = (...a) => execFileSync("ffmpeg", ["-y", "-hide_banner", "-logleve
 
 const filmInfo = {};
 for (const [from, to] of Object.entries(names)) {
-  const base = join(build, "films", `A-Living-World-${to}`);
+  const base = join(build, "films", `PalVillage-${to}`);
   await copyFile(join(film, `${from}.mp4`), `${base}.mp4`);
   const info = JSON.parse(await readFile(join(film, `${from}.json`), "utf8"));
   filmInfo[to] = { seconds: info.seconds, recordedAt: info.recordedAt, recordedFrom: info.source || "not noted (recorded before record.mjs kept the commit)" };
@@ -79,7 +79,7 @@ for (const f of docFiles) await copyFile(join(docs, f), join(build, "docs", f));
 await cp(join(docs, "screens-d2"), join(build, "docs/screens-d2"), { recursive: true });
 
 const git = (...a) => execFileSync("git", ["-C", root, ...a], { encoding: "utf8" }).trim();
-await writeFile(join(build, "manifest.json"), JSON.stringify({ title: "A Living World — demo package", packagedAt: new Date().toISOString(), packagedFrom: { commit: git("rev-parse", "--short", "HEAD"), uncommittedChanges: git("status", "--porcelain", "--untracked-files=no") !== "" }, films: filmInfo, mode: "replay", narration: false }, null, 2) + "\n");
+await writeFile(join(build, "manifest.json"), JSON.stringify({ title: "PalVillage — demo package", packagedAt: new Date().toISOString(), packagedFrom: { commit: git("rev-parse", "--short", "HEAD"), uncommittedChanges: git("status", "--porcelain", "--untracked-files=no") !== "" }, films: filmInfo, mode: "replay", narration: false }, null, 2) + "\n");
 await writeFile(join(build, marker), "Made by tools/film/package.mjs. Running it again replaces this folder.\n");
 
 // Every local link in the package must resolve inside it.

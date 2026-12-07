@@ -6,22 +6,22 @@
 
 | 交付物 | 位置 | 说明 |
 | --- | --- | --- |
-| 主片 | `films/A-Living-World-main.mp4` | 约 102 秒，记住偏好到前后对照，含片头与结尾卡 |
-| 加演 | `films/A-Living-World-talent.mp4` | 约 69 秒，活动方案、两个版本、收藏 |
-| 备用完整录屏 | `films/A-Living-World-full-run.mp4` | 约 143 秒，D1 + D2 全流程，含一次故意失败与重试，未剪辑 |
+| 主片 | `films/PalVillage-main.mp4` | 约 102 秒，记住偏好到前后对照，含片头与结尾卡 |
+| 加演 | `films/PalVillage-talent.mp4` | 约 69 秒，活动方案、两个版本、收藏 |
+| 备用完整录屏 | `films/PalVillage-full-run.mp4` | 约 143 秒，D1 + D2 全流程，含一次故意失败与重试，未剪辑 |
 | 字幕 | `films/*.srt`、`*.vtt` | 中英；MP4 内另嵌两条字幕轨 |
 | 项目首页 | `index.html` | 离线可看，内嵌三段影片 |
 | 工程说明 | `ENGINEERING.md`、`architecture.svg` | 架构与数据流、三个工程点、两次排障、已知限制 |
 | 讲稿与操作 | `docs/` | 3 分钟产品讲稿、8 分钟技术讲稿、操作手册、录屏清单 |
 | 截图 | `screenshots/` | 关键画面与每章整帧 |
 
-单一入口是 [PRESENTATION.md](PRESENTATION.md)，README 已链接。演示包由 `tools/film/package.mjs` 生成在项目目录 `deliverables/a-living-world-demo/`（不在 git 里）；影片由 `tools/film/record.mjs` 在临时世界里录制。两个脚本都只用相对路径，演示包不依赖旧的绝对路径。
+单一入口是 [PRESENTATION.md](PRESENTATION.md)，README 已链接。演示包由 `tools/film/package.mjs` 生成在项目目录 `deliverables/palvillage-demo/`（不在 git 里）；影片由 `tools/film/record.mjs` 在临时世界里录制。两个脚本都只用相对路径，演示包不依赖旧的绝对路径。
 
 ## 怎么录的
 
 - 每段影片启动一个全新的临时世界（演示账号、回放服务），用 Playwright 驱动真实应用，经 CDP 截帧，ffmpeg 合成 1920×1080、30 fps 的 H.264。
 - 画面左栏是章节与中英说明，右侧是应用窗口，上方标明当前是 Alex 还是 Jamie 的视角；应用内的“演示 · 固定回复回放”标签保留在画面中。
-- 录制浏览器里：iLands 字样换成工作标题 *A Living World*，参考应用的插图（钱包、快捷入口、才能插画）被隐藏；伙伴使用本项目生成的小狐狸与垂耳兔角色。这些替换只发生在录制浏览器，应用本身不变。房间时钟按 `Asia/Shanghai` 设为白天。
+- 录制浏览器里：参考应用 字样换成工作标题 *PalVillage*，参考应用的插图（钱包、快捷入口、才能插画）被隐藏；伙伴使用本项目生成的小狐狸与垂耳兔角色。这些替换只发生在录制浏览器，应用本身不变。房间时钟按 `Asia/Shanghai` 设为白天。
 
 ## 检查结果
 
@@ -53,7 +53,7 @@
 
 | 发现 | 处理 | 验证 |
 | --- | --- | --- |
-| P1 `--out` 无条件删除 | 拒绝源码目录及其上级；已有非空目录必须带 `.a-living-world-package` 标记才替换；先检查全部输入；在旁边建好再替换 | `--out .`、`--out ..`、`--out docs` 和一个放了无关文件的目录都被拒绝，无关文件保留；新建和重建都成功 |
+| P1 `--out` 无条件删除 | 拒绝源码目录及其上级；已有非空目录必须带 `.palvillage-package` 标记才替换；先检查全部输入；在旁边建好再替换 | `--out .`、`--out ..`、`--out docs` 和一个放了无关文件的目录都被拒绝，无关文件保留；新建和重建都成功 |
 | P2 离线包 11 处断链 | 包内文档保持原来的目录结构，补上 `D2-TASK.md` 和 `screens-d2/`；录屏清单不再链接项目外的归档；打包时检查全部本地链接，有断链就不替换旧包 | 故意加一个断链，打包失败、旧包不动、没有残留；正常打包通过链接检查 |
 | P3 录制来源不清 | `record.mjs` 在每段影片的元数据里记下提交号和是否有未提交改动；`manifest.json` 分别列出影片录制来源和打包来源 | 三段影片都录制自 `b34d149`，`uncommittedChanges: false` |
 

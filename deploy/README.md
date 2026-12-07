@@ -1,6 +1,6 @@
 # 单机部署
 
-Node 24 应用与 Caddy 共用 Compose 内网。只有 Caddy 发布 80/443，应用的 4174 不发布到宿主机。本配置不会连接原 iLands 后端。
+Node 24 应用与 Caddy 共用 Compose 内网。只有 Caddy 发布 80/443，应用的 4174 不发布到宿主机。本配置不会连接原 PalVillage 后端。
 
 应用容器的运行条件：
 
@@ -68,7 +68,7 @@ docker compose --env-file .env cp app:/app/.data/backups/<备份名> ./<备份�
 ## 升级与回退
 
 ```sh
-docker tag ilands-independent:local ilands-independent:previous
+docker tag palvillage:local palvillage:previous
 docker compose --env-file .env exec app node restore-check.mjs /app/.data/backups
 docker compose --env-file .env up -d --build --wait
 ```
@@ -78,7 +78,7 @@ docker compose --env-file .env up -d --build --wait
 新版本启动失败时，回到旧镜像：
 
 ```sh
-ILANDS_IMAGE=ilands-independent:previous docker compose --env-file .env up -d --no-build --wait app
+PALVILLAGE_IMAGE=palvillage:previous docker compose --env-file .env up -d --no-build --wait app
 ```
 
 只有迁移没有成功时才能直接这样回退。迁移已经成功、新版本已经写入数据时，不要假定旧代码能读新数据：先恢复升级前的备份，再启动旧镜像，并接受备份之后的数据会退出服务。

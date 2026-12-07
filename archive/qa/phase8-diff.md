@@ -1,6 +1,6 @@
 # phase8 语义差异报告：原版客户端 vs 独立版
 
-日期：2026-10-18。只读评估。对照来源：`reconstruction/evidence/phase8/README.md`（原版 iLands 1.1.5/build206 离线解码结果）与独立版 `store.mjs`、`server.mjs`、`client/app.js`。本报告没有修改实现代码，没有打开 `.data/`，没有重启 4178 服务，也没有操作原 App 或原平台。
+日期：2026-10-18。只读评估。对照来源：`reconstruction/evidence/phase8/README.md`（原版 参考应用 1.1.5/build206 离线解码结果）与独立版 `store.mjs`、`server.mjs`、`client/app.js`。本报告没有修改实现代码，没有打开 `.data/`，没有重启 4178 服务，也没有操作原 App 或原平台。
 
 ## 先看结论
 

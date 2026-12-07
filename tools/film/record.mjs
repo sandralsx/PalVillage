@@ -31,7 +31,7 @@ const source = { commit: git("rev-parse", "--short", "HEAD"), uncommittedChanges
 // A fresh world: the demo accounts, Mori and Fern as two of the new characters.
 // Night sleep off and afternoon light (both ordinary room settings), so the
 // room looks the same whenever this is recorded.
-const dataDir = await mkdtemp(join(tmpdir(), "ilands-film-"));
+const dataDir = await mkdtemp(join(tmpdir(), "palvillage-film-"));
 const provider = replayProvider();
 await new Promise((ok) => provider.listen(0, "127.0.0.1", ok));
 const replayURL = `http://127.0.0.1:${provider.address().port}/v1`;
@@ -54,9 +54,7 @@ context.setDefaultTimeout(15000);
 await context.route(`${origin}/**`, async (route) => {
   const url = new URL(route.request().url());
   if (url.pathname === "/__film") return route.fulfill({ contentType: "text/html; charset=utf-8", body: await readFile(join(here, "film.html")) });
-  // The reference app's wordmark is replaced by the film's working title.
-  if (url.pathname === "/assets/wordmark.png")
-    return route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="90"><text x="2" y="60" font-family="New York, Georgia, serif" font-style="italic" font-size="46" fill="#1f2b26">A Living World</text></svg>' });
+  // Record the same PalVillage identity used by the live application.
   if (route.request().resourceType() === "document" && url.pathname === "/") {
     const response = await route.fetch(),
       headers = { ...response.headers() };
@@ -132,7 +130,7 @@ const until = async (check, what) => {
 
 // Screencast frames, written as they arrive.
 const frames = [],
-  framesDir = await mkdtemp(join(tmpdir(), `ilands-film-frames-${name}-`)),
+  framesDir = await mkdtemp(join(tmpdir(), `palvillage-film-frames-${name}-`)),
   pending = [];
 const cdp = await context.newCDPSession(page);
 cdp.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {

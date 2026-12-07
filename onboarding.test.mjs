@@ -44,7 +44,7 @@ test("existing accounts without an onboarding record are not sent through it", a
   const fresh = store.state(store.register({ username: "newbie", password: "local-test-only", name: "Nia" }));
   assert.equal(fresh.onboarding.completed, false);
   assert.equal(fresh.onboarding.step, 0);
-  assert.equal(fresh.profile.agent, "Your iLander", "registration no longer needs an agent name");
+  assert.equal(fresh.profile.agent, "Your Pal", "registration no longer needs an agent name");
 });
 
 test("a new user names the agent, answers, gets a persona, can skip the model and say hello later", async (t) => {

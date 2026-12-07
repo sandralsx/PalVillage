@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 78" role="img" aria-labelledby="title">
+<title id="title">PalVillage</title><rect width="78" height="78" rx="20" fill="#fafaf8"/>
+<g transform="translate(7 0)"><g stroke="#333437" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 34 24 19 41 34v30H7Z" fill="#e2eadb"/>
+  <path d="m29 25 15-14 15 14v26H41" fill="#8da17f"/>
+  <path d="M17 64V51a7 7 0 0 1 14 0v13" fill="#fafaf8"/>
+  <path d="M44 29v5m8-5v5M15 38h4m11 0h4"/>
+</g></g></svg>

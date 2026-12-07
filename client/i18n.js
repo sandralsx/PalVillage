@@ -10,7 +10,7 @@ export const locales = [
   { id: "zh-CN", name: "简体中文" },
 ];
 const dictionaries = { "zh-CN": zhCN };
-const key = "ilands:locale";
+const key = "palvillage:locale";
 const read = () => {
   try {
     return localStorage.getItem(key);

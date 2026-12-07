@@ -7,8 +7,8 @@
 | 下载项 | 内容 | 适合谁 |
 | --- | --- | --- |
 | 仓库 Code → Download ZIP | 当前默认分支的应用源码、角色素材、测试和文档 | 查看代码、运行当前应用 |
-| `ilands-full-workspace-2026-11-03.zip` | 整个可分享工作区：源码、研究证据、设计稿、历史归档、录制素材、截图、现有展示包 | 保存全部资料，或接着开发 |
-| `ilands-demo-films-2026-11-03.zip` | 现有离线展示首页、影片、字幕、架构图和配套文档 | 直接观看演示，无需安装开发工具 |
+| `palvillage-full-workspace-2026-11-03.zip` | 整个可分享工作区：源码、研究证据、设计稿、历史归档、录制素材、截图、现有展示包 | 保存全部资料，或接着开发 |
+| `palvillage-demo-films-2026-11-03.zip` | 现有离线展示首页、影片、字幕、架构图和配套文档 | 直接观看演示，无需安装开发工具 |
 | `SHA256SUMS.txt` | 两个 ZIP 的校验值 | 检查下载是否完整 |
 
 GitHub 自动生成的 “Source code (zip)” 只含仓库文件。研究证据、外层归档和影片请下载上面命名的完整附件。
@@ -19,13 +19,13 @@ GitHub 自动生成的 “Source code (zip)” 只含仓库文件。研究证据
 
 下载影片包，右键 ZIP → 全部解压。用 Edge 或 Chrome 打开解压目录的 `index.html`；也可直接打开 `films/` 中的 MP4。不要在压缩包预览窗口里直接打开 HTML，否则相对路径资源可能不全。
 
-影片为固定回复回放、静音配字幕；不需要原 iLands 账号、模型 API Key 或运行服务器。
+影片为固定回复回放、静音配字幕；不需要原 参考应用 账号、模型 API Key 或运行服务器。
 
 ## Windows 运行当前应用
 
 需要 Node.js 24 或更新版本。运行应用没有 npm 依赖，不需要复制 Mac 的 `node_modules`。
 
-1. 将 ZIP 全部解压到较短的路径，例如 `C:\Projects\iLands`。
+1. 将 ZIP 全部解压到较短的路径，例如 `C:\Projects\参考应用`。
 2. 打开含 `package.json` 和 `demo.mjs` 的目录。仓库 ZIP 解压后在应用根目录；完整工作区包中是 `workspace\reconstruction\independent`。
 3. 在该目录打开命令提示符，先确认版本，再启动回放演示：
 

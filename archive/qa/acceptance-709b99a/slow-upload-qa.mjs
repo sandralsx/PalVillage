@@ -5,7 +5,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApplication } from '../../../server.mjs';
-const directory = await mkdtemp(join(tmpdir(), 'ilands-upload-route-'));
+const directory = await mkdtemp(join(tmpdir(), 'palvillage-upload-route-'));
 const provider = createServer(async (req,res) => {
   for await (const _ of req) {}
   res.writeHead(200, {'Content-Type':'application/json'});

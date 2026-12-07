@@ -29,8 +29,8 @@ const zoneAt = (hour) => {
   return `Etc/GMT${offset <= 0 ? "+" : "-"}${Math.abs(offset)}`;
 };
 process.env.APP_TIME_ZONE = zoneAt(12);
-const stack = new Stack("ilands-browser-check", ["verify/compose.browser.yml"], { port: await freePort() });
-stack.image = `ilands-independent:browser-${process.pid}`;
+const stack = new Stack("palvillage-browser-check", ["verify/compose.browser.yml"], { port: await freePort() });
+stack.image = `palvillage:browser-${process.pid}`;
 const origin = `https://${stack.domain}`;
 const problems = [];
 // Requests still waiting for an answer, so a stalled check can say which one it was waiting on.

@@ -160,8 +160,8 @@
   ],
   "files": [
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-Chinese-Raspy.mp4",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-Chinese-Raspy.mp4",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-Chinese-Raspy.mp4",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-Chinese-Raspy.mp4",
       "bytes": 7443239,
       "sha256_before": "62570b709c4c3c798df17bcef9e10166a8b259a59634831529f15852fae6ac72",
       "sha256_after": "62570b709c4c3c798df17bcef9e10166a8b259a59634831529f15852fae6ac72"
@@ -174,8 +174,8 @@
       "sha256_after": "e924e7f75c42e968ea292cb2b04cbc6ce2044ba0c7267e4f42ccc18e0b25e471"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-My-Voice.mp4",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-My-Voice.mp4",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-My-Voice.mp4",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-My-Voice.mp4",
       "bytes": 7819525,
       "sha256_before": "eaab94628e7855b13110e5711fcfd69cbd9157af9ccbe8ce2239dbea0e85c77e",
       "sha256_after": "eaab94628e7855b13110e5711fcfd69cbd9157af9ccbe8ce2239dbea0e85c77e"
@@ -188,8 +188,8 @@
       "sha256_after": "a71da3e5699ac10491cafefc7ea802ba98cff39a816d28ef54a7c5ce3f32446d"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-English.mp4",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-English.mp4",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-English.mp4",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-English.mp4",
       "bytes": 6522258,
       "sha256_before": "01c0c85a11bfeec7f6addf697a58b21b9942c624f1eaac804a45e34e60a6325d",
       "sha256_after": "01c0c85a11bfeec7f6addf697a58b21b9942c624f1eaac804a45e34e60a6325d"
@@ -223,22 +223,22 @@
       "sha256_after": "cb1876db4b5c9fd040b910f25e6f62be55642a5943df8dbae22f57f07f055038"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-My-Voice.srt",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-My-Voice.srt",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-My-Voice.srt",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-My-Voice.srt",
       "bytes": 2037,
       "sha256_before": "1be4fb956010635923407a4dbd09a41d188da7a36cef44e10bc5a386f860c387",
       "sha256_after": "1be4fb956010635923407a4dbd09a41d188da7a36cef44e10bc5a386f860c387"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-English.srt",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-English.srt",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-English.srt",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-English.srt",
       "bytes": 2037,
       "sha256_before": "976eeb6dc8d174188f6cc056062feacec6fcc044bd6ad9cfbccdbc9f83fcfd07",
       "sha256_after": "976eeb6dc8d174188f6cc056062feacec6fcc044bd6ad9cfbccdbc9f83fcfd07"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-Chinese-Raspy.wav",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-Chinese-Raspy.wav",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-Chinese-Raspy.wav",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-Chinese-Raspy.wav",
       "bytes": 13928526,
       "sha256_before": "2515531ec7a16078beca65a56ea3ff2104adc3516836e3e81473faf6a0abbee6",
       "sha256_after": "2515531ec7a16078beca65a56ea3ff2104adc3516836e3e81473faf6a0abbee6"
@@ -251,15 +251,15 @@
       "sha256_after": "f0875e8638ea4e1a8e78d34d0729fe3c873b9e4c357c7c12b11a83d4459ff900"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-Chinese-Raspy.srt",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-Chinese-Raspy.srt",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-Chinese-Raspy.srt",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-Chinese-Raspy.srt",
       "bytes": 2158,
       "sha256_before": "31e0d4b07ad367ec510b1ebd91b4a3bfd5d5c704b3e0182ddae78f1e69ec8b1e",
       "sha256_after": "31e0d4b07ad367ec510b1ebd91b4a3bfd5d5c704b3e0182ddae78f1e69ec8b1e"
     },
     {
-      "from": "output/demo-day/2026-10-18/iLands-Demo-Day-My-Voice.wav",
-      "to": "archive/demos/demo-day/2026-10-18/iLands-Demo-Day-My-Voice.wav",
+      "from": "output/demo-day/2026-10-18/参考应用-Demo-Day-My-Voice.wav",
+      "to": "archive/demos/demo-day/2026-10-18/参考应用-Demo-Day-My-Voice.wav",
       "bytes": 12294222,
       "sha256_before": "c92e99b3cfee49e42fde7aa42f590048ba36062e194919ddcf9660d4e208d94b",
       "sha256_after": "c92e99b3cfee49e42fde7aa42f590048ba36062e194919ddcf9660d4e208d94b"
@@ -2211,8 +2211,8 @@
       "sha256_after": "25df47e1c6b1cca5b135d54f0ea164542890716bd0e0118be472a6b66c9e8ac9"
     },
     {
-      "from": "reconstruction/client/assets/wordmark.png",
-      "to": "archive/prototypes/client/assets/wordmark.png",
+      "from": "reconstruction/client/assets/palvillage-wordmark.svg",
+      "to": "archive/prototypes/client/assets/palvillage-wordmark.svg",
       "bytes": 13992,
       "sha256_before": "a114153104fef6c7dad4e364d17c1888742b1100ec773fb363ca729e97e832c2",
       "sha256_after": "a114153104fef6c7dad4e364d17c1888742b1100ec773fb363ca729e97e832c2"

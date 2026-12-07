@@ -37,7 +37,7 @@ async function observe(bytes) {
     await app.listen(port);
     console.log(`\nYour temporary world: ${origin}/#/home`);
     if (!app.store.hasUsers()) console.log(`Owner initialization code file: ${resolve(process.env.DATA_DIR || resolve(root,'.data'),'owner-setup.code')}`);
-    console.log('Keep this process and your Mac awake. The URL changes after restarting the tunnel.');
+    console.log('Keep this process and your computer awake. The URL changes after restarting the tunnel.');
   } catch (error) { console.error(error.message); await stop(1); }
 }
 child.stdout.on('data', bytes => { void observe(bytes); });

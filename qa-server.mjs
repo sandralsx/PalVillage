@@ -7,7 +7,7 @@ import { createApplication } from "./server.mjs";
 // Ports: node qa-server.mjs [appPort], the mock model listens on appPort + 1.
 const appPort = Number(process.argv[2]) || 4175,
   providerPort = appPort + 1;
-const dataDir = await mkdtemp(join(tmpdir(), "ilands-browser-qa-"));
+const dataDir = await mkdtemp(join(tmpdir(), "palvillage-browser-qa-"));
 const provider = createServer(async (req, res) => {
   let raw = "";
   for await (const chunk of req) raw += chunk;
@@ -69,7 +69,7 @@ const provider = createServer(async (req, res) => {
 await new Promise((ok) => provider.listen(providerPort, "127.0.0.1", ok));
 const app = createApplication({
   dataDir,
-  sessionCookieName: "island_qa_session",
+  sessionCookieName: "palvillage_qa_session",
 });
 const owner = app.store.register({
   username: "qa-owner",

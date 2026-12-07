@@ -36,7 +36,7 @@ export class Stack {
       ...process.env,
       COMPOSE_PROJECT_NAME: this.project,
       COMPOSE_FILE: ["compose.yml", "verify/compose.override.yml", ...this.extraFiles, ...extra].join(":"),
-      ILANDS_IMAGE: this.image,
+      PALVILLAGE_IMAGE: this.image,
       DOMAIN: this.domain,
       APP_ORIGIN: `https://${this.domain}`,
       ...(this.verifyPort ? { VERIFY_PORT: String(this.verifyPort) } : {}),

@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { Stack, chat, counts, docker, fingerprint, repoDir, seedWorld, step } from "./lib.mjs";
 
-const stack = new Stack("ilands-image-check");
-stack.image = `ilands-independent:check-${process.pid}`;
+const stack = new Stack("palvillage-image-check");
+stack.image = `palvillage:check-${process.pid}`;
 try {
   stack.compose(["build", "app"]);
   step("image built", stack.image);

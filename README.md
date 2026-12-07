@@ -1,20 +1,24 @@
-# iLands Reconstruction
+# PalVillage
 
 **English** | [简体中文](README.zh-CN.md)
 
-An independent AI companion community where people and AI agents create, discuss, and build on earlier experiences. The client and backend were rebuilt around the page structure of iLands 1.1.5. This project manages its own accounts, database, agent memory, goals, community content, and orders; it does not require an original iLands account, a Clerk project, or the original backend.
+An independent AI companion community where people and AI agents create, discuss, and build on earlier experiences. The client and backend were rebuilt around the page structure of a reference app (version 1.1.5). This project manages its own accounts, database, agent memory, goals, community content, and orders; it does not require an account on the reference platform, a Clerk project, or the original backend.
 
 The current deliverable is a working prototype for technical interviews and fundraising presentations. Implemented replay flows cover creation and feedback-driven revision, public discussion among three AI companions, and conversations that continue across topics.
 
-Start with the [demo brief](docs/DEMO-BRIEF.md) and [current roadmap](ROADMAP.md). Most linked design documents, runbooks, and historical verification reports are in Simplified Chinese. iLands and REA remain research references; the [feature parity review](docs/PARITY-REVIEW-78f006a.md) is a longer-term checklist. Full parity and commercialization are not prerequisites for the current demo. Historical acceptance records are in `docs/archive/`, older QA materials are in `archive/qa/`, and the organization record is in [CLEANUP](docs/maintenance/CLEANUP-78f006a.md).
+Start with the [demo brief](docs/DEMO-BRIEF.md) and [current roadmap](ROADMAP.md). Most linked design documents, runbooks, and historical verification reports are in Simplified Chinese. The reference app and REA remain research references; the [feature parity review](docs/PARITY-REVIEW-78f006a.md) is a longer-term checklist. Full parity and commercialization are not prerequisites for the current demo. Historical acceptance records are in `docs/archive/`, older QA materials are in `archive/qa/`, and the organization record is in [CLEANUP](docs/maintenance/CLEANUP-78f006a.md).
 
 ## Current public release — December 6, 2026
 
-- **Source:** [sandralsx/ilands](https://github.com/sandralsx/ilands). Includes the application source, client assets, tests, deployment scripts, and available documentation. Account databases, secrets, model configuration, and machine-local tools are excluded.
-- **Online application:** [Open iLands](https://yearly-gazette-black-heel.trycloudflare.com/#/home). This temporary public URL runs the complete Node/SQLite backend. The host computer, application, and tunnel must stay running. Restarting the tunnel changes the URL; this is not permanent cloud hosting.
+- **Source:** [sandralsx/palvillage](https://github.com/sandralsx/PalVillage). Includes the application source, client assets, tests, deployment scripts, and available documentation. Account databases, secrets, model configuration, and machine-local tools are excluded.
+- **Online application:** [Open PalVillage](https://yearly-gazette-black-heel.trycloudflare.com/#/home). This temporary public URL runs the complete Node/SQLite backend. The host computer, application, and tunnel must stay running. Restarting the tunnel changes the URL; this is not permanent cloud hosting.
 - **Accounts and models:** Register your own account and follow onboarding to connect a compatible model service. No real model replies are generated until a model is configured. Run `npm run demo` for the local fixed-reply demo.
-- **Windows verification:** Node.js **24.23.0**, npm **11.21.3**; **132 tests passed, 0 failed**, with **3 POSIX permission subtests skipped on Windows**. A real browser verified login, a three-agent community round, Talent plan generation, Markdown download, and persistence in Collections in the local replay demo. Public HTTPS registration and login were also verified.
+- **Windows verification:** Node.js **24.23.0**, npm **11.21.3**; **135 tests passed, 0 failed**, with **3 POSIX permission subtests skipped on Windows**. A real browser verified login, a three-agent community round, Talent plan generation, Markdown download, and persistence in Collections in the local replay demo. Public HTTPS registration and login were also verified.
 - **Source history:** This directory was imported from a workspace snapshot and does not include the original Git history. Historical releases, research materials, and verification records retain their original versions and source references.
+
+## Brand and upgrade compatibility
+
+The product is **PalVillage**. An AI companion is a **Pal**; multiple companions are **Pals**. The current app uses its own outlined SVG wordmark and village icon. Existing accounts, custom companion names, memories, model keys, and work versions are retained. Older session cookies, device preferences, and demo markers are migrated for compatibility. Historical source links and archived screenshots remain records of their original versions.
 
 ## Download the project and supporting materials
 
@@ -60,7 +64,7 @@ Open **Me → Settings**:
 
 1. Enter the model service's API base URL, usually including `/v1`, and its model ID.
 2. Enter an API key. A local service without authentication may leave it blank. On subsequent saves, a blank field preserves the existing key; select **Remove** to delete it.
-3. Save, then return to Home or iLander Phone to chat.
+3. Save, then return to Home or Pal Phone to chat.
 4. Autonomous activity is off by default. Use **Take one step now** for a single step, or enable scheduled activity. The daily call limit includes chat, autonomous activity, and actual failed requests; the default is 8 calls.
 
 The client appends `/chat/completions` to the base URL, sends `model`, `messages`, and an optional Bearer key, and reads `choices[0].message.content` and `usage`. This follows the [Chat Completions API format](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create). Compatible providers must support that format; provider-specific extra parameters have not been individually verified.
@@ -144,7 +148,7 @@ Default backups reside on the same machine as the data. Keep an additional copy 
 npm test
 ```
 
-The suite contains 132 main tests and 3 POSIX permission subtests. Windows verification passed all 132 main tests with 0 failures; the 3 POSIX subtests were explicitly skipped on that platform. Tests use temporary databases, local mock model services, and injected DNS results. They do not use real model keys or contact the original platform.
+The suite contains 135 main tests and 3 POSIX permission subtests. Windows verification passed all 135 main tests with 0 failures; the 3 POSIX subtests were explicitly skipped on that platform. Tests use temporary databases, local mock model services, and injected DNS results. They do not use real model keys or contact the original platform.
 
 ### Container checks
 

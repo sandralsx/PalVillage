@@ -44,7 +44,7 @@ test("an agent added to a group replies when mentioned, with only public context
   assert.equal((await call("/api/action", jamie.cookie, { type: "group-agent-add", id: groupId })).status, 409, "Jamie has no model connected");
   assert.equal((await call("/api/action", alex.cookie, { type: "group-agent-add", id: groupId })).status, 200);
   const detail = (await call(`/api/groups/${groupId}`, jamie.cookie)).data;
-  assert.deepEqual(detail.agents.map((a) => [a.name, a.ownerName]), [["Your iLander", "Alex"]]);
+  assert.deepEqual(detail.agents.map((a) => [a.name, a.ownerName]), [["Your Pal", "Alex"]]);
 
   // Mentioning the agent by name triggers one reply.
   await call("/api/action", alex.cookie, { type: "onboarding-name", agentName: "Mori", callsYou: "Alex" });

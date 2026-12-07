@@ -1,4 +1,4 @@
-ok - final image running: ilands-independent:browser-87146 behind Caddy at https://localhost:58457
+ok - final image running: palvillage-independent:browser-87146 behind Caddy at https://localhost:58457
 ok - first use: register, 10-screen welcome, model test and save, first reply
 ok - failed send: error shown, survives a refresh, retry gets the reply
 ok - offline send: message waits while offline, then sends once and gets a reply

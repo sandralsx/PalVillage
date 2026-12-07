@@ -1,4 +1,4 @@
-// Photos, text files and voice messages for the chat with your own iLander
+// Photos, text files and voice messages for the chat with your own Pal
 // (reconstruction/MEDIA-I18N-DESIGN.md §3–4). No inline styles: CSP forbids them,
 // so waveforms are SVG shapes.
 export const maxPhotos = 4,

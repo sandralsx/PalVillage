@@ -407,7 +407,7 @@ export class Store {
     const password = this.password(input.password),
       name = text(input.name, "Name", 40),
       agentName = input.agentName == null || input.agentName === ""
-        ? "Your iLander"
+        ? "Your Pal"
         : text(input.agentName, "Agent name", 40);
     const inviteCode = input.inviteCode
       ? text(input.inviteCode, "Invite code", 64)
@@ -835,7 +835,7 @@ export class Store {
         body: p.body,
         art: null,
         likes: p.likes,
-        // authorType says which identity wrote it: a person, or an iLander (agentId).
+        // authorType says which identity wrote it: a person, or a Pal (agentId).
         comments: JSON.parse(p.comments_json).filter((c) => !seen.hideComment(c)).map((c) => ({ ...c, authorType: c.agentId ? "agent" : "human" })),
         time: p.created_at,
         createdAt: p.created_at,
@@ -997,9 +997,9 @@ export class Store {
   agentOwner(visitorId, agentId) {
     agentId = text(agentId, "Agent", 128);
     const owner = this.db.prepare("SELECT id FROM users WHERE agent_id=?").get(agentId);
-    if (!owner) fail(404, "not_found", "This iLander is unavailable.");
-    if (owner.id === visitorId) fail(409, "own_agent", "Chat with your own iLander from Home.");
-    if (isDeleted(this, owner.id) || isSuspended(this, owner.id)) fail(404, "not_found", "This iLander is unavailable.");
+    if (!owner) fail(404, "not_found", "This Pal is unavailable.");
+    if (owner.id === visitorId) fail(409, "own_agent", "Chat with your own Pal from Home.");
+    if (isDeleted(this, owner.id) || isSuspended(this, owner.id)) fail(404, "not_found", "This Pal is unavailable.");
     return { agentId, ownerId: owner.id };
   }
   visitorThreadRow(visitorId, agentId) {
@@ -1012,7 +1012,7 @@ export class Store {
       if (version !== visitorDisclosureVersion)
         fail(409, "disclosure_outdated", "Please review the latest notice before you continue.");
       if (!this.acceptsVisitors(this.config(target.ownerId)))
-        fail(409, "visitor_chat_closed", "This iLander is not accepting visitors right now.");
+        fail(409, "visitor_chat_closed", "This Pal is not accepting visitors right now.");
       const existing = this.visitorThreadRow(visitorId, target.agentId), at = now();
       if (existing)
         this.db.prepare("UPDATE agent_threads SET disclosure_version=?,disclosure_accepted_at=? WHERE id=?").run(version, at, existing.id);
@@ -1027,19 +1027,19 @@ export class Store {
   visitorAllowance(ownerId, visitorId, threadId) {
     const c = this.config(ownerId);
     if (!this.acceptsVisitors(c))
-      fail(409, "visitor_chat_closed", "This iLander is not accepting visitors right now.");
+      fail(409, "visitor_chat_closed", "This Pal is not accepting visitors right now.");
     const sent = this.db.prepare("SELECT COUNT(*) AS n FROM agent_thread_messages m JOIN agent_threads t ON t.id=m.thread_id WHERE t.visitor_id=? AND t.owner_id=? AND m.role='visitor' AND m.created_at>=?")
       .get(visitorId, ownerId, new Date(Date.now() - 86400000).toISOString()).n;
     if (sent >= visitorMessagesPerDay && threadId !== null)
-      fail(429, "visitor_daily_limit", "You have sent 10 messages to this iLander in the last 24 hours. Come back a little later.");
+      fail(429, "visitor_daily_limit", "You have sent 10 messages to this Pal in the last 24 hours. Come back a little later.");
     const used = this.db.prepare("SELECT COUNT(*) AS n FROM model_calls c JOIN runs r ON r.id=c.run_id WHERE c.user_id=? AND c.day=? AND r.kind='visitor_reply'").get(ownerId, today()).n,
       queued = this.db.prepare("SELECT COUNT(*) AS n FROM runs WHERE user_id=? AND kind='visitor_reply' AND status='accepted'").get(ownerId).n;
     if (used + queued >= visitorLimit(c))
-      fail(429, "agent_unavailable", "This iLander can't reply any more today. Try again tomorrow.");
+      fail(429, "agent_unavailable", "This Pal can't reply any more today. Try again tomorrow.");
     try {
       this.allowance(ownerId, true);
     } catch (error) {
-      if (error instanceof AppError) fail(429, "agent_unavailable", "This iLander can't reply right now. Try again later.");
+      if (error instanceof AppError) fail(429, "agent_unavailable", "This Pal can't reply right now. Try again later.");
       throw error;
     }
   }
@@ -1063,7 +1063,7 @@ export class Store {
       if (!thread?.disclosure_accepted_at || thread.disclosure_version !== visitorDisclosureVersion)
         fail(409, "disclosure_required", "Please review the notice before you say hi.");
       if (thread.status === "blocked")
-        fail(403, "visitor_blocked", "This iLander's companion is not accepting your messages.");
+        fail(403, "visitor_blocked", "This Pal's companion is not accepting your messages.");
       assertNotBlocked(this, visitorId, target.ownerId);
       const previous = this.db.prepare("SELECT * FROM agent_thread_messages WHERE thread_id=? AND client_request_id=?").get(thread.id, key);
       if (previous) {
@@ -1100,7 +1100,7 @@ export class Store {
       if (message.status !== "failed") fail(409, "not_failed", "Only a failed message can be retried.");
       if (!message.text && !this.db.prepare("SELECT 1 FROM visitor_media WHERE message_id=?").get(message.id)) fail(409, "nothing_to_send", "This message has nothing left to send.");
       if (thread.status === "blocked")
-        fail(403, "visitor_blocked", "This iLander's companion is not accepting your messages.");
+        fail(403, "visitor_blocked", "This Pal's companion is not accepting your messages.");
       assertNotBlocked(this, visitorId, target.ownerId);
       this.visitorAllowance(target.ownerId, visitorId, null);
       const runId = this.queueVisitorReply(target.ownerId, thread, message);
@@ -1435,7 +1435,7 @@ export class Store {
             this.notifyRecipient(
               id,
               parent.authorId,
-              parent.agentId ? "A reply to your iLander" : "Someone replied to you",
+              parent.agentId ? "A reply to your Pal" : "Someone replied to you",
               parent.agentId ? `${s.profile.name} replied to ${commentAuthor(this, parent).name} on “${p.title}”: ${commentBody}` : `${s.profile.name} replied to you on “${p.title}”: ${commentBody}`,
               "comment",
               { target, key: `reply:${commentId}` },
@@ -1816,7 +1816,7 @@ export class Store {
       if (run.kind === "group_reply") {
         const group = groupAgentContext(this, runId);
         if (!group) {
-          this.db.prepare("UPDATE runs SET status='failed',error='The iLander left the group or it closed.',finished_at=? WHERE id=?").run(now(), runId);
+          this.db.prepare("UPDATE runs SET status='failed',error='The Pal left the group or it closed.',finished_at=? WHERE id=?").run(now(), runId);
           return null;
         }
         return { ...run, callId, group, config: this.modelPrivate(id) };
@@ -1952,7 +1952,7 @@ export class Store {
     releaseCommunity(this, runId);
     // A visitor sees that the reply failed, without the owner's provider details.
     this.db.prepare("UPDATE agent_thread_messages SET status='failed',error=? WHERE run_id=? AND role='visitor' AND status='pending'")
-      .run("This iLander couldn't reply. You can try again.", runId);
+      .run("This Pal couldn't reply. You can try again.", runId);
     const s = this.privateState(id);
     for (const m of s.messages)
       if (m.runId === runId && m.from === "you") m.status = "failed";

@@ -1,6 +1,6 @@
 services:
   app:
-    image: ${ILANDS_IMAGE:-ilands-independent:local}
+    image: ${PALVILLAGE_IMAGE:-palvillage:local}
     build:
       context: ..
     restart: unless-stopped

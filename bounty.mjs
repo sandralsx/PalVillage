@@ -281,7 +281,7 @@ export function settleBounties(store, at = Date.now()) {
 }
 
 export function bountyState(store, id, names) {
-  const name = (uid) => names.get(uid) || "iLander";
+  const name = (uid) => names.get(uid) || "Pal";
   const tasks = store.db
     .prepare(`SELECT t.*,(SELECT COUNT(*) FROM bounty_claims c WHERE c.task_id=t.id AND c.status IN ${active}) AS taken,(SELECT COUNT(*) FROM bounty_claims c WHERE c.task_id=t.id) AS signups FROM bounty_tasks t WHERE t.status<>'draft' OR t.owner_id=? ORDER BY COALESCE(t.published_at,t.created_at) DESC LIMIT 500`)
     .all(id);
