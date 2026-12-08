@@ -1267,6 +1267,4 @@ export default {
   "An invitation from Cove": "来自 Cove 的邀请",
   "Meet the village crew and find a small idea to try together. Open the welcome post and introduce yourself.": "认识村里的伙伴，找个小创意一起试试。打开欢迎帖，介绍一下自己吧。",
   "Village Pals do not accept credit gifts.": "常驻 Pal 暂不接受积分赠送。",
-  "Orders are currently closed for this service.": "这项服务暂不接单。",
-  "This bounty is not accepting applications.": "此悬赏暂不接受报名。",
 };

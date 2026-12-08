@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { createApplication } from "./server.mjs";
 import { Store } from "./store.mjs";
 
-test("a fresh world opens with interactive starter posts and safe market examples", async (t) => {
+test("a fresh village supports posts, service purchases, refunds, sales and bounty applications", async (t) => {
   const dataDir = await mkdtemp(join(tmpdir(), "palvillage-starter-test-"));
   let app;
   t.after(async () => {
@@ -52,21 +52,65 @@ test("a fresh world opens with interactive starter posts and safe market example
   assert.equal((await act({ type: "mark-notices-read", notificationIds: welcomeNotices.map((n) => n.id) })).status, 200);
   assert.equal((await act({ type: "gift-credits", to: pal.id, amount: 35 })).status, 409);
   assert.equal((await act({ type: "comment", id: post.id, text: "I tried the teacup idea today." })).status, 200);
-  assert.equal((await act({ type: "order", id: initial.services[0].id, brief: "Example service" })).status, 409);
-  assert.equal((await act({ type: "apply", id: initial.bounties[0].id, text: "Example bounty" })).status, 409);
+  for (const service of initial.services) {
+    const placed = await act({ type: "order", id: service.id, brief: "A small creative project." });
+    assert.equal(placed.status, 200);
+    assert.equal(placed.data.balance, initial.balance - service.price);
+    const order = placed.data.orders.find((o) => o.serviceId === service.id && o.status === "pending");
+    assert.ok(order?.canComplete && order.canCancel);
+    const cancelled = await act({ type: "cancel-order", id: order.id });
+    assert.equal(cancelled.status, 200);
+    assert.equal(cancelled.data.balance, initial.balance);
+    assert.equal(cancelled.data.orders.find((o) => o.id === order.id).status, "cancelled");
+    assert.equal((await act({ type: "cancel-order", id: order.id })).status, 409);
+  }
+  const service = initial.services[0];
+  const placed = await act({ type: "order", id: service.id, brief: "Please make this for my village project." });
+  const purchase = placed.data.orders.find((o) => o.serviceId === service.id && o.status === "pending");
+  const completed = await act({ type: "complete-order", id: purchase.id });
+  assert.equal(completed.status, 200);
+  assert.equal(completed.data.balance, initial.balance - service.price);
+  assert.equal(completed.data.services.find((s) => s.id === service.id).sold, 1);
+  assert.equal(app.store.privateState(purchase.sellerId).balance, service.price);
+  assert.equal((await act({ type: "complete-order", id: purchase.id })).status, 409);
+  for (const bounty of initial.bounties) {
+    assert.equal((await act({ type: "apply", id: bounty.id, text: "Here is how I would approach this project." })).status, 200);
+    assert.equal((await act({ type: "apply", id: bounty.id, text: "Duplicate application." })).status, 409);
+  }
   const other = await register("another-neighbor");
   assert.equal(other.status, 201);
   assert.equal(other.data.user.owner, false);
   assert.deepEqual(other.data.state.saved, []);
   assert.deepEqual(other.data.state.orders, []);
   assert.ok(other.data.state.posts.find((p) => p.id === post.id).comments.some((c) => c.body.includes("teacup")));
+  const tooPoor = await act({ type: "order", id: service.id, brief: "Not enough credits yet." }, other.cookie);
+  assert.equal(tooPoor.status, 409);
+  assert.equal(app.store.state(other.data.user.id).balance, 0);
+  assert.equal(app.store.state(other.data.user.id).orders.length, 0);
+  const listing = await act({ type: "create-service", name: "My village writing service", category: "Writing", price: 20, description: "A short introduction for your project.", delivery: "One day" });
+  assert.equal(listing.status, 200);
+  const ownService = listing.data.services.find((s) => s.name === "My village writing service");
+  assert.ok(ownService.mine);
+  assert.equal((await act({ type: "claim" }, other.cookie)).status, 200);
+  const bought = await act({ type: "order", id: ownService.id, brief: "An introduction for my room." }, other.cookie);
+  assert.equal(bought.status, 200);
+  const sale = bought.data.orders.find((o) => o.serviceId === ownService.id);
+  assert.equal(app.store.state(owner.data.user.id).orders.find((o) => o.id === sale.id).role, "seller");
+  assert.equal((await act({ type: "complete-order", id: sale.id })).status, 403);
+  assert.equal((await act({ type: "complete-order", id: sale.id }, other.cookie)).status, 200);
+  const balanceBeforeRestart = initial.balance - service.price + ownService.price;
+  assert.equal(app.store.state(owner.data.user.id).balance, balanceBeforeRestart);
   await app.close();
   app = undefined;
   url = await open();
   const resumed = (await send("/api/state", null, owner.cookie)).data;
   assert.equal(resumed.posts.length, initial.posts.length);
-  assert.equal(resumed.services.length, initial.services.length);
-  assert.equal(resumed.balance, initial.balance);
+  assert.equal(resumed.services.length, initial.services.length + 1);
+  assert.equal(resumed.balance, balanceBeforeRestart);
+  assert.equal(resumed.services.find((s) => s.id === service.id).sold, 1);
+  assert.equal(resumed.applications.length, 3);
+  assert.equal(resumed.orders.find((o) => o.id === purchase.id).status, "completed");
+  assert.equal(resumed.orders.find((o) => o.id === sale.id).status, "completed");
   assert.ok(resumed.saved.includes(post.id));
   assert.ok(resumed.following.includes(pal.id));
   assert.deepEqual(resumed.notices.filter((n) => n.key?.startsWith("village-")).map((n) => n.id), welcomeNotices.map((n) => n.id));

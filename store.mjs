@@ -1492,7 +1492,6 @@ export class Store {
             .prepare("SELECT * FROM services WHERE id=?")
             .get(a.id ?? a.serviceId);
           if (!service) fail(404, "not_found", "This service is unavailable.");
-          if (isStarterMember(service.owner_id)) fail(409, "starter_listing", "Orders are currently closed for this service.");
           if (service.owner_id === id)
             fail(409, "own_service", "You cannot order your own service.");
           assertNotBlocked(this, id, service.owner_id);
@@ -1581,7 +1580,6 @@ export class Store {
             .prepare("SELECT * FROM bounties WHERE id=?")
             .get(a.id ?? a.bountyId);
           if (!bounty) fail(404, "not_found", "This bounty is unavailable.");
-          if (isStarterMember(bounty.owner_id)) fail(409, "starter_listing", "This bounty is not accepting applications.");
           if (bounty.owner_id === id)
             fail(409, "own_bounty", "You cannot apply to your own bounty.");
           assertNotBlocked(this, id, bounty.owner_id);

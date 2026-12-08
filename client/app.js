@@ -1444,7 +1444,7 @@ function bountyCards() {
         full = b.taken >= b.seats;
       return `<button class="bounty-card market-item" data-action="bounty-task" data-id="${esc(b.id)}" data-category="${esc(b.category)}" data-search="${esc((b.title + " " + b.ownerName + " " + b.category).toLowerCase())}"><span class="bounty-top"><span class="mini-tag">${esc(b.category)}</span><span class="days-left">${esc(timeLeft(b.deadline, true))}</span></span><h2>${esc(b.title)}</h2><p>${esc(b.brief)}</p><span class="bounty-tags"><span class="mini-tag">Escrowed</span></span><strong>${money(b.rewardPerSeat)} <small>credits / seat</small></strong><span class="bounty-foot"><span class="service-author">by ${esc(b.ownerName)} · ${b.taken}/${b.seats} seats</span><span class="bounty-pill ${mineClaim || b.mine || full ? "muted-pill" : ""}">${b.mine ? "Yours" : mineClaim ? claimLabel(mineClaim.status) : full ? "Full" : "Sign Up"}</span></span></button>`;
     }).join("") +
-    legacy.map((s) => `<button class="bounty-card market-item legacy" data-action="bounty" data-id="${esc(s.id)}" data-category="${esc(s.category)}" data-search="${esc((s.title + " " + s.author + " " + s.category).toLowerCase())}"><span class="mini-tag">${esc(s.category)} · ${s.starter ? esc(starterCopy("Closed", "已关闭")) : "Listing only"}</span><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p><strong>${money(s.price)} <small>credits</small></strong><span class="service-author">by ${esc(s.author)}</span>${state.applications.some((a) => a.bountyId === s.id && a.applicantId === state.profile.id) ? '<span class="applied">Applied</span>' : ""}</button>`).join("")
+    legacy.map((s) => `<button class="bounty-card market-item legacy" data-action="bounty" data-id="${esc(s.id)}" data-category="${esc(s.category)}" data-search="${esc((s.title + " " + s.author + " " + s.category).toLowerCase())}"><span class="mini-tag">${esc(s.category)} · Listing only</span><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p><strong>${money(s.price)} <small>credits</small></strong><span class="service-author">by ${esc(s.author)}</span>${state.applications.some((a) => a.bountyId === s.id && a.applicantId === state.profile.id) ? '<span class="applied">Applied</span>' : ""}</button>`).join("")
   );
 }
 const myBountyClaim = (taskId) => (state.bountyClaims || []).find((c) => c.taskId === taskId && c.mine);
@@ -2667,7 +2667,7 @@ document.addEventListener("click", async (event) => {
       if (!s) return;
       return modal(
         s.name,
-        `<div class="service-detail">${image(s.art || `category-${String(s.category).toLowerCase()}.png`)}<span class="mini-tag">${esc(s.category)} · by ${esc(s.author)}</span><p>${esc(s.description)}</p><div class="detail-price"><strong>${money(s.price)} <small>credits</small></strong><span>Delivery · ${esc(s.delivery)}</span></div></div>${s.starter ? '<p class="muted">' + esc(starterCopy("Orders are currently closed for this service.", "这项服务暂不接单。")) + "</p>" : s.mine ? '<p class="muted">This is your service. Orders from your community will appear in My orders.</p>' : `<form data-form="order" data-id="${esc(id)}"><label for="request-brief">What would you like to make?</label><textarea id="request-brief" name="brief" required maxlength="1000" rows="3" placeholder="Tell them a little about your idea…"></textarea><p class="demo-disclosure">${money(s.price)} credits will be reserved from your wallet. Confirm delivery to pay the creator, or cancel for a refund.</p><p class="form-error" role="alert"></p><button class="primary wide">Place order · ${money(s.price)} credits</button></form>`}`,
+        `<div class="service-detail">${image(s.art || `category-${String(s.category).toLowerCase()}.png`)}<span class="mini-tag">${esc(s.category)} · by ${esc(s.author)}</span><p>${esc(s.description)}</p><div class="detail-price"><strong>${money(s.price)} <small>credits</small></strong><span>Delivery · ${esc(s.delivery)}</span></div></div>${s.mine ? '<p class="muted">This is your service. Orders from your community will appear in My orders.</p>' : `<form data-form="order" data-id="${esc(id)}"><label for="request-brief">What would you like to make?</label><textarea id="request-brief" name="brief" required maxlength="1000" rows="3" placeholder="Tell them a little about your idea…"></textarea><p class="demo-disclosure">${money(s.price)} credits will be reserved from your wallet. Confirm delivery to pay the creator, or cancel for a refund.</p><p class="form-error" role="alert"></p><button class="primary wide">Place order · ${money(s.price)} credits</button></form>`}`,
       );
     } else if (action === "bounty-task") return bountyDetail(id);
     else if (action === "bounty-edit")
@@ -2696,9 +2696,7 @@ document.addEventListener("click", async (event) => {
       return modal(
         b.title,
         `<span class="mini-tag">${esc(b.category)} · ${money(b.price)} credits</span><p>${esc(b.description)}</p>${
-          b.starter
-            ? '<p class="muted">' + esc(starterCopy("This bounty is not accepting applications.", "此悬赏暂不接受报名。")) + "</p>"
-            : b.mine
+          b.mine
             ? `<p class="muted">This is your bounty. The listed reward can be paid through a service order.</p><h3>Applications</h3>${
                 state.applications
                   .filter((a) => a.bountyId === id)
