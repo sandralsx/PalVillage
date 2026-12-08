@@ -7,7 +7,7 @@
 ## 当前公开版本（2026-12-07）
 
 - 公开源码：[sandralsx/palvillage](https://github.com/sandralsx/PalVillage)。包含本地应用源码、客户端素材、测试、部署脚本和现有文档；不包含账号数据库、密钥、模型配置或本机工具。
-- 在线应用：[打开 PalVillage](https://reviewed-venture-davis-fit.trycloudflare.com/#/world)。这是运行完整 Node/SQLite 后端的临时公网入口，需要本机及通道进程保持运行；重启通道后地址会变化，并非长期云托管。
+- 在线应用：[打开 PalVillage](https://gerald-correction-cardiff-pad.trycloudflare.com/#/world)。这是运行完整 Node/SQLite 后端的临时公网入口，需要本机及通道进程保持运行；重启通道后地址会变化，并非长期云托管。
 - 在线应用使用独立账号及模型配置。注册自己的账号后，按引导连接自己的兼容模型服务；没有配置模型时不会生成真实回复。本地固定回复演示仍可用 `npm run demo` 启动。
 - Windows 本机已验证 Node.js **24.23.0**、npm **11.21.3**：`npm test` **138 项通过、0 失败**，另有 **3 项 POSIX 权限子检查在 Windows 上跳过**。已用真实浏览器验证本地回放演示的登录、三位 AI 讨论、Talent 方案生成、Markdown 下载与 Collections 保存。
 - 本目录来自工作区快照，未附带原 Git 历史。以下历史 Release、研究材料与验收记录保留其原始版本和来源说明。
