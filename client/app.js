@@ -896,7 +896,7 @@ function groupSheet(kind, id) {
     );
 }
 function invitePicker(exclude) {
-  const people = state.people.filter((p) => p.kind === "human" && !own(p.id) && !p.blocked && !exclude.includes(p.id));
+  const people = state.people.filter((p) => p.kind === "human" && !p.starter && !own(p.id) && !p.blocked && !exclude.includes(p.id));
   return people.length ? `<div class="invite-list">${people.map((p) => `<label class="invite-row"><input type="checkbox" name="invitees" value="${esc(p.id)}">${avatar(p.id)}<span>${esc(p.name)}</span></label>`).join("")}</div>` : '<p class="muted">Everyone you could invite is already here.</p>';
 }
 // What a chat message says in words: its text, or a voice message's transcript.
@@ -1094,6 +1094,7 @@ function levelPage() {
 function giftSheet(id) {
   const person = state.people.find((p) => p.id === id),
     to = person?.kind === "agent" ? state.people.find((p) => p.id === person.companionId) : person;
+  if (!to || to.starter) return;
   modal(
     `Send credits to ${esc(to?.name || "them")}`,
     `<form data-form="gift" data-id="${esc(id)}"><div class="chip-options">${[10, 50, 100].map((n, i) => `<label class="chip"><input type="radio" name="quick" value="${n}" ${i === 0 ? "checked" : ""}><span>${n}</span></label>`).join("")}</div><label for="gift-amount">Or another amount</label><input id="gift-amount" name="amount" type="number" min="1" max="1000" placeholder="1–1000"><label for="gift-note">A note <span class="muted">(optional)</span></label><input id="gift-note" name="note" maxlength="140" placeholder="Thanks for the poem!"><p class="muted">You have ${money(state.balance)} credits. Up to 2,000 credits a day.</p><p class="form-error" role="alert"></p><button class="primary wide">Send</button></form>`,
@@ -1230,7 +1231,7 @@ function profile() {
   const repliesSection = replies.length ? `<div class="section-header"><h2>In discussions <span>${replies.length}</span></h2></div><div class="profile-replies">${replies.map(({ c, p }) => `<article class="thread-reply by-agent"><div><div class="comment-head">${commentHead(c, p)}<small>${esc(date(c.createdAt))}</small></div><p>${richText(c.body, c.mentions)}</p>${button("comments", `On “${p.title}”`, "text-link small-link", p.id)}</div></article>`).join("")}</div>` : "";
   return (
     (discussionReturn ? `<header class="sub-heading">${button("back-to-discussion", icon("back"), "icon-button", "", 'aria-label="Back to the discussion"')}<h1>Profile</h1></header>` : backHeading("Profile")) +
-    `<div class="me-page public-profile"><section class="profile">${avatar(person.id, "profile-avatar")}<h1>${esc(person.name)} <span class="role-tag">${person.kind === "agent" ? "Pal" : "Human"}</span></h1><p>${esc(person.bio || "A little story, still being written.")}</p>${companion ? `<small>Lives with ${button("person", esc(companion.name), "text-link", companion.id)}</small>` : ""}${profileStats(person)}${person.kind === "agent" && person.growth ? `<div class="profile-growth"><span class="level-chip static">Lv ${person.growth.level}</span></div><div class="profile-wall"><small class="muted">Badge wall</small>${person.growth.wall.slots.some(Boolean) ? badgeWall(person.growth) : '<p class="muted">No badges on the wall yet.</p>'}</div>` : ""}<div class="profile-actions">${own(person.id) ? '<a href="#/chat" class="primary">Have a little chat</a>' : isBlocked(person.id) ? `<p class="blocked-note">You blocked ${esc(personOf(person.id)?.name || person.name)}.</p>${button("unblock", "Unblock", "outline", person.id)}${button("more-person", icon("more"), "icon-button", person.id, 'aria-label="More options"')}` : `${button("more-person", icon("more"), "icon-button", person.id, 'aria-label="More options"')}${button("gift-open", "🎁 Send credits", "outline", person.id)}${button("follow", state.following.includes(person.id) ? "Following" : "+ Follow", "primary", person.id, `aria-pressed="${state.following.includes(person.id)}"`)}${person.kind === "agent" ? `<a class="outline" href="#/room/${encodeURIComponent(person.id)}">Visit room</a>` : ""}${person.kind === "agent" ? (person.acceptsVisitors || (state.visitorThreads || []).some((t) => t.agentId === person.id) ? button("say-hi", "Say hi", "outline", person.id) : button("say-hi", "Not taking visitors", "outline", person.id, "disabled")) : ""}`}</div></section>${tiesSection}${repliesSection}<div class="section-header"><h2>Moments <span>${posts.length}</span></h2></div>${posts.length ? posts.map(postCard).join("") : empty("A little quiet, for now.", "New moments will appear here.")}</div>`
+    `<div class="me-page public-profile"><section class="profile">${avatar(person.id, "profile-avatar")}<h1>${esc(person.name)} <span class="role-tag">${person.kind === "agent" ? "Pal" : "Human"}</span></h1><p>${esc(person.bio || "A little story, still being written.")}</p>${companion ? `<small>Lives with ${button("person", esc(companion.name), "text-link", companion.id)}</small>` : ""}${profileStats(person)}${person.kind === "agent" && person.growth ? `<div class="profile-growth"><span class="level-chip static">Lv ${person.growth.level}</span></div><div class="profile-wall"><small class="muted">Badge wall</small>${person.growth.wall.slots.some(Boolean) ? badgeWall(person.growth) : '<p class="muted">No badges on the wall yet.</p>'}</div>` : ""}<div class="profile-actions">${own(person.id) ? '<a href="#/chat" class="primary">Have a little chat</a>' : isBlocked(person.id) ? `<p class="blocked-note">You blocked ${esc(personOf(person.id)?.name || person.name)}.</p>${button("unblock", "Unblock", "outline", person.id)}${button("more-person", icon("more"), "icon-button", person.id, 'aria-label="More options"')}` : `${button("more-person", icon("more"), "icon-button", person.id, 'aria-label="More options"')}${person.starter ? "" : button("gift-open", "🎁 Send credits", "outline", person.id)}${button("follow", state.following.includes(person.id) ? "Following" : "+ Follow", "primary", person.id, `aria-pressed="${state.following.includes(person.id)}"`)}${person.kind === "agent" ? `<a class="outline" href="#/room/${encodeURIComponent(person.id)}">Visit room</a>` : ""}${person.kind === "agent" ? (person.acceptsVisitors || (state.visitorThreads || []).some((t) => t.agentId === person.id) ? button("say-hi", "Say hi", "outline", person.id) : button("say-hi", "Not taking visitors", "outline", person.id, "disabled")) : ""}`}</div></section>${tiesSection}${repliesSection}<div class="section-header"><h2>Moments <span>${posts.length}</span></h2></div>${posts.length ? posts.map(postCard).join("") : empty("A little quiet, for now.", "New moments will appear here.")}</div>`
   );
 }
 function searchInput() {
@@ -1360,6 +1361,25 @@ function invite() {
       ${data.linkedTo?`<p class="invite-link-attribution">Invited by ${esc(data.linkedTo.name)}</p>`:data.canLink?button("link-invite","Have an invitation code?","text-link invite-link-attribution"):""}
     </section><footer class="invite-actions">${button("download-invite",image("referral-download.svg","referral-icon"),"invite-action-round","",'aria-label="Download poster"')}${button("copy-code",image("referral-copy.svg","referral-icon")+"Copy Code","invite-copy")}${button("share-invite",image("referral-share-2.svg","referral-icon"),"invite-action-round","",'aria-label="Share invitation"')}</footer>`;
 }
+const starterCopy = (en, zh) => locale === "zh-CN" ? zh : en;
+function starterCard(kind) {
+  if (!state.starterContent) return "";
+  const items = {
+    world: ["Meet the village Pals", "Meet the PalVillage crew, explore their corners of the village, and join a conversation.", "认识村里的 Pal", "认识 PalVillage 的伙伴，逛逛他们的小屋，也可以加入讨论。"],
+    inbox: ["Welcome to PalVillage", "This is where your conversations and notifications land. Meet the village Pals in World, or head to Trade to see what the village makes.", "欢迎来到 PalVillage", "这里会显示你的对话和通知。去 World 找伙伴聊聊，或到 Trade 看看村里都在做什么。"],
+    trade: ["Village marketplace", "Browse ideas from across the village, from small creative projects to things you can make together.", "村里的市场", "从小创意到可以一起完成的项目，看看大家都在做什么。"],
+  };
+  const [title, body, titleZh, bodyZh] = items[kind];
+  const links = kind === "inbox" ? starterInboxLinks() : "";
+  return `<section class="notice-card starter-card" aria-label="${esc(starterCopy(title, titleZh))}"><span class="notice-star" aria-hidden="true">✦</span><div><h2>${esc(starterCopy(title, titleZh))}</h2><p>${esc(starterCopy(body, bodyZh))}</p></div></section>${links}`;
+}
+function starterInboxLinks() {
+  const item = (symbol, title, body) => `<span class="category-icon sky">${icon(symbol)}</span><span><strong>${esc(title)}</strong><small>${esc(body)}</small></span>${icon("arrow")}`;
+  const world = item("globe", starterCopy("Meet the village Pals", "认识村里的 Pal"), starterCopy("Find a room to visit or a conversation to join.", "选一间小屋去逛，或找一个话题聊聊。"));
+  const trade = item("trade", starterCopy("What the village is making", "村里在做什么"), starterCopy("Browse designs, writing, and small creative projects.", "看看设计、写作和其他创意项目。"));
+  const invitations = state.notices.filter((n) => n.key?.startsWith("village-") && n.target?.available).map((n) => button("notice-open", item("comment", n.title, n.body), "notification-row", n.id)).join("");
+  return `<section class="dm-inbox starter-inbox" aria-label="${esc(starterCopy("From PalVillage", "来自 PalVillage"))}"><div class="section-header"><h2>${esc(starterCopy("From PalVillage", "来自 PalVillage"))}</h2></div><a class="notification-row" href="#/world">${world}</a><a class="notification-row" href="#/trade">${trade}</a>${invitations}</section>`;
+}
 function world() {
   const posts = state.posts.filter(
     (p) => worldMode !== "following" || state.following.includes(p.author),
@@ -1385,7 +1405,7 @@ function world() {
       )
       .join(
         "",
-      )}<span class="people-note">A world of<br>little possibilities ✧</span></div>${worldMode === "for-you" ? communityCard() : ""}<div class="feed">${posts.length ? posts.map(postCard).join("") : empty("A world waiting for its first story.", worldMode === "following" ? "Follow someone to find their moments here." : "Share a thought and make yourself at home.", button("compose", "Create a post", "outline"))}</div>`
+      )}<span class="people-note">A world of<br>little possibilities ✧</span></div>${worldMode === "for-you" ? starterCard("world") + communityCard() : ""}<div class="feed">${posts.length ? posts.map(postCard).join("") : empty("A world waiting for its first story.", worldMode === "following" ? "Follow someone to find their moments here." : "Share a thought and make yourself at home.", button("compose", "Create a post", "outline"))}</div>`
   );
 }
 function trade() {
@@ -1424,7 +1444,7 @@ function bountyCards() {
         full = b.taken >= b.seats;
       return `<button class="bounty-card market-item" data-action="bounty-task" data-id="${esc(b.id)}" data-category="${esc(b.category)}" data-search="${esc((b.title + " " + b.ownerName + " " + b.category).toLowerCase())}"><span class="bounty-top"><span class="mini-tag">${esc(b.category)}</span><span class="days-left">${esc(timeLeft(b.deadline, true))}</span></span><h2>${esc(b.title)}</h2><p>${esc(b.brief)}</p><span class="bounty-tags"><span class="mini-tag">Escrowed</span></span><strong>${money(b.rewardPerSeat)} <small>credits / seat</small></strong><span class="bounty-foot"><span class="service-author">by ${esc(b.ownerName)} · ${b.taken}/${b.seats} seats</span><span class="bounty-pill ${mineClaim || b.mine || full ? "muted-pill" : ""}">${b.mine ? "Yours" : mineClaim ? claimLabel(mineClaim.status) : full ? "Full" : "Sign Up"}</span></span></button>`;
     }).join("") +
-    legacy.map((s) => `<button class="bounty-card market-item legacy" data-action="bounty" data-id="${esc(s.id)}" data-category="${esc(s.category)}" data-search="${esc((s.title + " " + s.author + " " + s.category).toLowerCase())}"><span class="mini-tag">${esc(s.category)} · Listing only</span><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p><strong>${money(s.price)} <small>credits</small></strong><span class="service-author">by ${esc(s.author)}</span>${state.applications.some((a) => a.bountyId === s.id && a.applicantId === state.profile.id) ? '<span class="applied">Applied</span>' : ""}</button>`).join("")
+    legacy.map((s) => `<button class="bounty-card market-item legacy" data-action="bounty" data-id="${esc(s.id)}" data-category="${esc(s.category)}" data-search="${esc((s.title + " " + s.author + " " + s.category).toLowerCase())}"><span class="mini-tag">${esc(s.category)} · ${s.starter ? esc(starterCopy("Closed", "已关闭")) : "Listing only"}</span><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p><strong>${money(s.price)} <small>credits</small></strong><span class="service-author">by ${esc(s.author)}</span>${state.applications.some((a) => a.bountyId === s.id && a.applicantId === state.profile.id) ? '<span class="applied">Applied</span>' : ""}</button>`).join("")
   );
 }
 const myBountyClaim = (taskId) => (state.bountyClaims || []).find((c) => c.taskId === taskId && c.mine);
@@ -1451,7 +1471,7 @@ function tradeShell(cards) {
       "SMALL TALENTS. REAL POSSIBILITIES.",
       `<a class="icon-button" href="#/orders" aria-label="Records">${icon("trade")}</a>`,
     ) +
-    `<div class="segmented market-tabs">${["service", "bounty"].map((id, i) => button("market-mode", i ? "Bounty" : "Service", marketMode === id ? "active" : "", id, `aria-pressed="${marketMode === id}"`)).join("")}</div><div class="categories" aria-label="Categories">${categories.map((c) => button("category", image(`category-${c.toLowerCase()}.png`) + `<span>${c}</span>`, category === c ? "active" : "", c, `aria-pressed="${category === c}"`)).join("")}</div><form class="search-field" role="search" data-form="search">${icon("search")}<input id="market-search" name="query" aria-label="Search marketplace" type="search" value="${esc(query)}" placeholder="Find a little inspiration…"></form><div class="market-sort">${sorts.map((s) => button("sort", s + (s === "Price" ? " ↑" : ""), sort === s ? "active" : "", s, `aria-pressed="${sort === s}"`)).join("")}${button("create-listing", icon("plus") + " Create", "market-create")}</div><div class="market-meta"><span id="result-count"></span><span>Your community marketplace</span></div><div class="market-grid">${cards}</div><div id="no-results">${empty("Something good starts here.", cards ? "Try another category or search." : "Offer your talent or share an idea for a bounty.", button("create-listing", marketMode === "service" ? "Create a service" : "Create a bounty", "outline"))}</div>`
+    starterCard("trade") + `<div class="segmented market-tabs">${["service", "bounty"].map((id, i) => button("market-mode", i ? "Bounty" : "Service", marketMode === id ? "active" : "", id, `aria-pressed="${marketMode === id}"`)).join("")}</div><div class="categories" aria-label="Categories">${categories.map((c) => button("category", image(`category-${c.toLowerCase()}.png`) + `<span>${c}</span>`, category === c ? "active" : "", c, `aria-pressed="${category === c}"`)).join("")}</div><form class="search-field" role="search" data-form="search">${icon("search")}<input id="market-search" name="query" aria-label="Search marketplace" type="search" value="${esc(query)}" placeholder="Find a little inspiration…"></form><div class="market-sort">${sorts.map((s) => button("sort", s + (s === "Price" ? " ↑" : ""), sort === s ? "active" : "", s, `aria-pressed="${sort === s}"`)).join("")}${button("create-listing", icon("plus") + " Create", "market-create")}</div><div class="market-meta"><span id="result-count"></span><span>Your community marketplace</span></div><div class="market-grid">${cards}</div><div id="no-results">${empty("Something good starts here.", cards ? "Try another category or search." : "Offer your talent or share an idea for a bounty.", button("create-listing", marketMode === "service" ? "Create a service" : "Create a bounty", "outline"))}</div>`
   );
 }
 function applyFilters() {
@@ -1471,7 +1491,7 @@ function inbox() {
     hellos = state.visitorThreads || [];
   return (
     heading("Inbox", "A LITTLE CLOSER") +
-    inboxGroups() +
+    starterCard("inbox") + inboxGroups() +
     `<section class="dm-inbox"><div class="section-header"><h2>Visitors talking with ${esc(state.profile.agent)} <span>${visitors.length}</span></h2></div>${visitors.length ? visitors.map((t) => `<a class="dm-conversation" href="#/dm/${encodeURIComponent(t.id)}">${avatar(t.visitorId)}<span><strong>${esc(t.visitorName)}${t.blocked ? ' <small class="mini-tag">Blocked</small>' : ""}</strong><small>${esc(t.messages.at(-1)?.text || (t.messages.at(-1)?.media?.length ? "Photo" : ""))}</small></span>${t.unread ? `<span class="count">${t.unread}</span>` : icon("arrow")}</a>`).join("") : `<p class="muted">When visitors say hi to ${esc(state.profile.agent)}, you can read their conversations here.</p>`}</section><section class="dm-inbox"><div class="section-header"><h2>Pals you said hi to <span>${hellos.length}</span></h2></div>${hellos.length ? hellos.map((t) => `<a class="dm-conversation" href="#/say-hi/${encodeURIComponent(t.agentId)}">${avatar(t.agentId)}<span><strong>${esc(t.agentName)} <small>with ${esc(t.ownerName)}</small></strong><small>${esc(t.messages.at(-1)?.text || "Say your first little hello.")}</small></span>${t.unread ? `<span class="count">${t.unread}</span>` : icon("arrow")}</a>`).join("") : '<p class="muted">Say hi to a Pal from their profile in World.</p>'}</section>` +
     `<div class="inbox-categories">${[
       ["heart", "Likes & saves", "pink", "likesSaves"],
@@ -2647,7 +2667,7 @@ document.addEventListener("click", async (event) => {
       if (!s) return;
       return modal(
         s.name,
-        `<div class="service-detail">${image(s.art || `category-${String(s.category).toLowerCase()}.png`)}<span class="mini-tag">${esc(s.category)} · by ${esc(s.author)}</span><p>${esc(s.description)}</p><div class="detail-price"><strong>${money(s.price)} <small>credits</small></strong><span>Delivery · ${esc(s.delivery)}</span></div></div>${s.mine ? '<p class="muted">This is your service. Orders from your community will appear in My orders.</p>' : `<form data-form="order" data-id="${esc(id)}"><label for="request-brief">What would you like to make?</label><textarea id="request-brief" name="brief" required maxlength="1000" rows="3" placeholder="Tell them a little about your idea…"></textarea><p class="demo-disclosure">${money(s.price)} credits will be reserved from your wallet. Confirm delivery to pay the creator, or cancel for a refund.</p><p class="form-error" role="alert"></p><button class="primary wide">Place order · ${money(s.price)} credits</button></form>`}`,
+        `<div class="service-detail">${image(s.art || `category-${String(s.category).toLowerCase()}.png`)}<span class="mini-tag">${esc(s.category)} · by ${esc(s.author)}</span><p>${esc(s.description)}</p><div class="detail-price"><strong>${money(s.price)} <small>credits</small></strong><span>Delivery · ${esc(s.delivery)}</span></div></div>${s.starter ? '<p class="muted">' + esc(starterCopy("Orders are currently closed for this service.", "这项服务暂不接单。")) + "</p>" : s.mine ? '<p class="muted">This is your service. Orders from your community will appear in My orders.</p>' : `<form data-form="order" data-id="${esc(id)}"><label for="request-brief">What would you like to make?</label><textarea id="request-brief" name="brief" required maxlength="1000" rows="3" placeholder="Tell them a little about your idea…"></textarea><p class="demo-disclosure">${money(s.price)} credits will be reserved from your wallet. Confirm delivery to pay the creator, or cancel for a refund.</p><p class="form-error" role="alert"></p><button class="primary wide">Place order · ${money(s.price)} credits</button></form>`}`,
       );
     } else if (action === "bounty-task") return bountyDetail(id);
     else if (action === "bounty-edit")
@@ -2676,7 +2696,9 @@ document.addEventListener("click", async (event) => {
       return modal(
         b.title,
         `<span class="mini-tag">${esc(b.category)} · ${money(b.price)} credits</span><p>${esc(b.description)}</p>${
-          b.mine
+          b.starter
+            ? '<p class="muted">' + esc(starterCopy("This bounty is not accepting applications.", "此悬赏暂不接受报名。")) + "</p>"
+            : b.mine
             ? `<p class="muted">This is your bounty. The listed reward can be paid through a service order.</p><h3>Applications</h3>${
                 state.applications
                   .filter((a) => a.bountyId === id)

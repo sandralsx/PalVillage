@@ -27,7 +27,7 @@
 | 主导航与布局 | World / Trade / Home / Inbox / Me；桌面侧栏与右栏 | 五区结构可保留；桌面布局是重构版自己的适配。先锁定原版同尺寸、同账号状态的移动界面，再比较入口顺序、面板、返回和空态 | `runtime-observations.md`；R0/R1 |
 | Home 场景与状态 | 新 SVG 场景、五种角色、装扮、四种状态、CSS 动效 | 原版有背景、前景、接触阴影、状态静止图、精灵图及 away / sleep / deep_rest。补状态专属姿势、分层和加载/失败/重试。away 规则与生成模型未知 | `phase12`，强；R1 |
 | Home Chat | 点击进入独立 `#/chat` | 原版是 Home 上可关闭的会话面板，含 Archive、Add material、Agent desktop。需要复刻开关、返回、面板与场景关系，不只做消息列表 | `phase2/core-behaviors.md`，运行证据；R1 |
-| Phone | `Pal Phone` 直接跳普通聊天 | 目前只有入口名称，没有独立 section。追查原版点击目标、内部应用、锁定/解锁和返回。不要先认定 iCall / iEmail / iDate 都属于 Phone | Home 入口已观察；内部仍为线索；R0 优先 |
+| Phone | `Pal Phone` 直接跳普通聊天 | 目前只有入口名称，没有独立 section。追查原版点击目标、内部应用、锁定/解锁和返回。不要先认定 通话 / 邮件 / 日程 都属于 Phone | Home 入口已观察；内部仍为线索；R0 优先 |
 | Talent / Capabilities | Writing、Art、Research 三个链接，全部跳 Trade | 不是能力管理或执行。需要查能力列表、启用条件、任务输入、执行状态、成果和 Agent app / Runner 的真实关系。先追功能，不先开放任意命令 | Home capabilities 入口、`capabilities.tsx` 等；内部待证；R0 优先 |
 | Collections / Cards | 收藏帖子列表 | 原版 Home Collections、Me 的 Posts / Cards 和 `agent-card-collection/[id]` 是不同线索。分别调查收藏帖子、素材/作品、Cards 的来源、详情、拥有状态和动作 | Me Cards 有运行证据；卡片业务待证；R0/R2 |
 | Goals / Daily | 目标、里程碑、历史；少量每日任务 | 补 Day、Established 等元信息、历史详情、原版已观察的 Invite Friends / Notifications / Add to Home Screen。Daily Invite 与历史另行追证，不直接当成 Daily Task | `phase2` 与运行记录；R1/R2 |
@@ -44,7 +44,7 @@
 | Me / Referral | 基本资料、帖子、签到、邀请二维码/海报 | Cards、会员入口、完整每日任务、邀请资格 locked/disabled/unlocked 与 pending/granted 状态。奖励金额未知，先还原状态和信息结构 | 运行记录、`phase4/5`；R2 |
 | 创建 Agent / Onboarding | 固定 10 屏、五题、persona、BYOK、首聊 | 原版有服务端资料问卷、预设/从零/BYOA 分支、外观描述/参考图、汇总/审核、首页礼物。当前 BYOK 步骤是独立设计，不是原版等价流程 | `phase9`，结构强；R1 |
 | 外观与语言 | 中英、浅色/深色/系统 | 补西班牙语和日语、日期数字格式、持久化和回退；同状态检查暗色、手机布局和文字缩放 | `phase15`，四语言强；R3 |
-| 原生及外围 | Web；缺调用、邮件、日程、组件等完整 section | iCall、iEmail、iDate、iStore、album、Agent desktop、Runner 等先调查可达入口、权限、状态与结果。推送、Widget、实时通话需要平台和真机，不能用 Web 入口占位代替 | 路由/符号为线索；R0 后逐项立项 |
+| 原生及外围 | Web；缺调用、邮件、日程、组件等完整 section | 通话、邮件、日程、应用商店、album、Agent desktop、Runner 等先调查可达入口、权限、状态与结果。推送、Widget、实时通话需要平台和真机，不能用 Web 入口占位代替 | 路由/符号为线索；R0 后逐项立项 |
 
 ## 本轮界面实查
 

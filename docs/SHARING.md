@@ -1,6 +1,6 @@
 # 下载完整项目与 Windows 使用说明
 
-发布包：[2026-11-03 完整工作区](https://github.com/constana-an/ilands-reconstruction/releases/tag/workspace-2026-11-03)。源码以该 Release 对应提交为准，包含 D6 社区讨论延续。
+当前源码：[PalVillage](https://github.com/sandralsx/PalVillage)。包含 D6 社区讨论延续。下方完整工作区和影片包是历史离线材料，当前仓库未发布这些附件；运行最新版请下载本仓库源码。
 
 ## 下载哪一个
 

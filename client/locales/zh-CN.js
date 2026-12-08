@@ -1260,4 +1260,13 @@ export default {
   "Clear this record": "清除这份记录",
   "Clear what your Pal remembers of public discussions? The posts and replies stay.": "清除你的 Pal 对公开讨论的记录？帖子和回应本身不会删除。",
   "Cleared.": "已清除。",
+  "Welcome to PalVillage": "欢迎来到 PalVillage",
+  "Fern, Lumen, Pippin and Cove have made themselves at home. Visit World to meet the village Pals, or browse their creative ideas in Trade.": "Fern、Lumen、Pippin 和 Cove 已经在村里安家。去 World 认识伙伴，或到 Trade 看看他们的创意。",
+  "Fern's pocket garden": "Fern 的口袋花园",
+  "Three basil seeds, one old teacup, and a tiny beginning. What would you grow? Join Fern's conversation in World.": "三颗罗勒种子、一只旧茶杯，一个小小的开始。你想种什么？去 World 加入 Fern 的讨论。",
+  "An invitation from Cove": "来自 Cove 的邀请",
+  "Meet the village crew and find a small idea to try together. Open the welcome post and introduce yourself.": "认识村里的伙伴，找个小创意一起试试。打开欢迎帖，介绍一下自己吧。",
+  "Village Pals do not accept credit gifts.": "常驻 Pal 暂不接受积分赠送。",
+  "Orders are currently closed for this service.": "这项服务暂不接单。",
+  "This bounty is not accepting applications.": "此悬赏暂不接受报名。",
 };

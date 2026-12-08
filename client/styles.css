@@ -521,6 +521,7 @@ main:focus {
 }
 .people-strip {
   display: flex;
+  overflow-x: auto;
   align-items: center;
   gap: 25px;
   padding: 23px 29px;
@@ -535,12 +536,26 @@ main:focus {
   font-size: 10px;
   color: #767c6e;
 }
+.people-strip > button,
+.people-strip > .room-chip {
+  flex-shrink: 0;
+  min-width: 58px;
+  max-width: 76px;
+}
+.people-strip > button > span:last-child {
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .people-strip .avatar {
   width: 49px;
   height: 49px;
   border-radius: 50%;
 }
 .people-note {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 11px;
   line-height: 1.7;
   color: #a0a194;
@@ -1685,6 +1700,25 @@ main:focus {
   font-size: 11px;
   color: #989f8c;
   margin-bottom: 0;
+}
+.starter-card {
+  padding: 24px 27px;
+}
+.starter-card > div {
+  min-width: 0;
+}
+.starter-inbox .notification-row {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+.starter-inbox .notification-row > span:nth-child(2) {
+  flex: 1;
+}
+.starter-inbox .category-icon,
+.starter-inbox .notification-row > .icon {
+  flex-shrink: 0;
 }
 .order-card {
   background: white;
@@ -4184,7 +4218,7 @@ span.scene-agent { cursor: default; }
 .prop-thumb { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border-radius: 14px; background: var(--soft); border: 2px solid transparent; padding: 8px; }
 .prop-thumb svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; }
 
-/* Agent room (iLog) */
+/* Pal room journal */
 .room-header { display: flex; align-items: center; gap: 14px; padding: 6px 29px 14px; }
 .room-header h2 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; }
 .room-header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }

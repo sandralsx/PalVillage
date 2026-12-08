@@ -1,4 +1,4 @@
-// Home name and dressing, and the agent's room ("iLog") timeline
+// Home name and dressing, and the Pal's room journal timeline
 // (reconstruction/ROOM-DESIGN.md, evidence/phase12). Logs record only what a
 // run really changed; private ones are visible to the owner alone.
 import { randomUUID } from "node:crypto";

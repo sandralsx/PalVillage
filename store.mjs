@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
+import { hasStarterContent, isStarterMember } from "./starter-content.mjs";
 import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 import { growthSchema, award, claimReward, growthOf, giftCredits, wallActions, wallAction } from "./growth.mjs";
@@ -374,7 +375,7 @@ export class Store {
     state.notices = state.notices.slice(0, 200);
   }
   notifyRecipient(senderId, recipientId, title, body, type, options) {
-    if (senderId === recipientId) return;
+    if (senderId === recipientId || isStarterMember(recipientId)) return;
     const recipient = this.privateState(recipientId);
     this.notice(recipient, title, body, type, options);
     this.save(recipientId, recipient);
@@ -544,7 +545,7 @@ export class Store {
       row?.salt || "invalid-account-salt",
       64,
     );
-    if (!row || !timingSafeEqual(actual, Buffer.from(row.password_hash, "hex")))
+    if (!row || isStarterMember(row.id) || !timingSafeEqual(actual, Buffer.from(row.password_hash, "hex")))
       fail(401, "invalid_credentials", "Username or password is incorrect.");
     if (isSuspended(this, row.id))
       fail(403, "account_suspended", "This account is suspended. Please contact the host of this world.");
@@ -713,6 +714,7 @@ export class Store {
       users = this.db
         .prepare("SELECT id,agent_id,state_json,model_json FROM users ORDER BY created_at")
         .all();
+    s.starterContent = hasStarterContent(this);
     s.searchHistory ||= [];
     s.onboarding = onboardingState(s);
     s.growth = growthOf(this, id, { full: true, state: s });
@@ -777,6 +779,7 @@ export class Store {
           color: "peach",
           bio: p.profile.bio,
           kind: "human",
+          starter: isStarterMember(u.id),
           companionId: u.agent_id,
           blocked: s.blockedPeople.some((b) => b.id === u.id),
           muted: s.mutedPeople.some((m) => m.id === u.id),
@@ -790,6 +793,7 @@ export class Store {
           bio: p.agent.bio,
           kind: "agent",
           character: homeOf(p).character,
+          starter: isStarterMember(u.id),
           companionId: u.id,
           acceptsVisitors: this.acceptsVisitors({ ...defaults(), ...JSON.parse(u.model_json) }),
           growth: growthOf(this, u.id, { state: p }),
@@ -828,6 +832,7 @@ export class Store {
         ...extras,
         id: p.id,
         userId: p.user_id,
+        starter: isStarterMember(p.user_id),
         revision: latestRevision(this, p.id),
         workVersion: workPostVersion(this, p.id),
         author: p.author,
@@ -1487,6 +1492,7 @@ export class Store {
             .prepare("SELECT * FROM services WHERE id=?")
             .get(a.id ?? a.serviceId);
           if (!service) fail(404, "not_found", "This service is unavailable.");
+          if (isStarterMember(service.owner_id)) fail(409, "starter_listing", "Orders are currently closed for this service.");
           if (service.owner_id === id)
             fail(409, "own_service", "You cannot order your own service.");
           assertNotBlocked(this, id, service.owner_id);
@@ -1575,6 +1581,7 @@ export class Store {
             .prepare("SELECT * FROM bounties WHERE id=?")
             .get(a.id ?? a.bountyId);
           if (!bounty) fail(404, "not_found", "This bounty is unavailable.");
+          if (isStarterMember(bounty.owner_id)) fail(409, "starter_listing", "This bounty is not accepting applications.");
           if (bounty.owner_id === id)
             fail(409, "own_bounty", "You cannot apply to your own bounty.");
           assertNotBlocked(this, id, bounty.owner_id);

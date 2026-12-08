@@ -17,7 +17,8 @@ import { groupDetail, groupMessages } from "./groups.mjs";
 import { adminOverview, resetPassword, setSuspended, clearPasswordFlag } from "./admin.mjs";
 import { createBackup, listBackups, restoreDrill } from "./backup.mjs";
 import { migrate } from "./migrations.mjs";
-import { readSessionCookie } from "./brand-compat.mjs";
+import { readSessionCookie } from "./session-cookie.mjs";
+import { ensureStarterContent } from "./starter-content.mjs";
 import { callModel, callGroupModel, callVisitorModel, callWorkModel, callCommunityModel, safeModelError, testModel, ModelError, modelErrorHints } from "./model.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -99,6 +100,7 @@ export function createApplication({
   ownerSetupCode = process.env.OWNER_SETUP_CODE || "",
   backupDir = process.env.BACKUP_DIR || "",
   backupIntervalHours = Number(process.env.BACKUP_INTERVAL_HOURS ?? 24),
+  starterContent = false,
   // Set by demo.mjs: { mode: "replay" | "live", model } labels every page as a demo.
   demo = null,
 } = {}) {
@@ -132,6 +134,10 @@ export function createApplication({
       if (typeof ownerSetupCode !== "string" || ownerSetupCode.length < 12)
         throw new Error("OWNER_SETUP_CODE must contain at least 12 characters.");
     } catch (error) { store.close(); throw error; }
+  }
+  if (starterContent && !demo) {
+    try { ensureStarterContent(store); }
+    catch (error) { store.close(); throw error; }
   }
   let closing = false;
   let lastRateSweep = 0;
@@ -357,11 +363,9 @@ export function createApplication({
         return res.end(req.method === "HEAD" ? undefined : bytes);
       }
       checkOrigin(req);
-      const incomingSession = readSessionCookie(req.headers.cookie, sessionCookieName),
-        sessionToken = incomingSession.token,
+      const sessionToken = readSessionCookie(req.headers.cookie, sessionCookieName),
         id = store.sessionUser(sessionToken),
         route = `${req.method} ${url.pathname}`;
-      if (id && incomingSession.legacy) res.setHeader("Set-Cookie", cookie(sessionToken));
       if (route === "GET /api/health") return send(res, 200, { ok: true });
       if (req.method === "GET" && /^\/api\/invites\/[A-Za-z0-9_-]{1,64}$/.test(url.pathname)) {
         store.validateInvite(url.pathname.split("/").at(-1));
@@ -394,6 +398,7 @@ export function createApplication({
         const userId = route.endsWith("/register")
           ? store.register(input)
           : store.login(input.username, input.password);
+        if (starterContent && !demo) ensureStarterContent(store);
         const value = store.session(userId);
         broadcast();
         return send(
@@ -772,7 +777,7 @@ if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  const app = createApplication();
+  const app = createApplication({ starterContent: process.env.STARTER_CONTENT !== "0" });
   app
     .listen()
     .then((url) => console.log(`Independent world is ready at ${url}`))

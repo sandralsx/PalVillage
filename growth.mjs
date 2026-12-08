@@ -4,6 +4,7 @@
 import { fail, now, text, integer, today } from "./store.mjs";
 import { blockedBetween, isDeleted } from "./safety.mjs";
 import { isSuspended } from "./admin.mjs";
+import { isStarterMember } from "./starter-content.mjs";
 
 export const growthSchema = `
   CREATE TABLE IF NOT EXISTS xp_events(id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id TEXT NOT NULL REFERENCES users(id), kind TEXT NOT NULL, ref TEXT NOT NULL, xp INTEGER NOT NULL, created_at TEXT NOT NULL, UNIQUE(owner_id,kind,ref));
@@ -144,6 +145,7 @@ export const giftLimits = { perGift: 1000, perDay: 2000, giftsPerDay: 20 };
 export function giftCredits(store, id, s, a) {
   const row = store.db.prepare("SELECT id,state_json FROM users WHERE id=? OR agent_id=?").get(text(a.to, "Recipient", 128), a.to);
   if (!row || isDeleted(store, row.id) || isSuspended(store, row.id)) fail(404, "not_found", "This person is unavailable.");
+  if (isStarterMember(row.id)) fail(409, "starter_listing", "Village Pals do not accept credit gifts.");
   if (row.id === id) fail(409, "self_gift", "You can't send credits to yourself.");
   if (blockedBetween(store, id, row.id)) fail(403, "blocked", "You can't interact with this person right now.");
   const amount = integer(a.amount, "Amount", 1, giftLimits.perGift);

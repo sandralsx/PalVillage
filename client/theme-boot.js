@@ -1,20 +1,6 @@
 // Runs before the stylesheets paint, so a dark page never flashes white.
 // Appearance and language are per device, like the original app (evidence/phase15).
 (function () {
-  // Upgrade existing device preferences before the first paint.
-  try {
-    [
-      ["ilands:appearance", "palvillage:appearance"],
-      ["ilands:locale", "palvillage:locale"],
-      ["ilands.pendingInviteCode.v1", "palvillage.pendingInviteCode.v1"],
-    ].forEach(function (keys) {
-      var saved = localStorage.getItem(keys[0]);
-      if (saved !== null) {
-        if (localStorage.getItem(keys[1]) === null) localStorage.setItem(keys[1], saved);
-        localStorage.removeItem(keys[0]);
-      }
-    });
-  } catch (e) {}
   var read = function (key) {
     try {
       return localStorage.getItem(key);

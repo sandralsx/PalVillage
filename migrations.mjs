@@ -1,5 +1,3 @@
-import { legacyDefaultPalName } from "./brand-compat.mjs";
-
 // Numbered schema changes. Tables are still created with CREATE TABLE IF NOT
 // EXISTS (version 1 is that baseline); anything that changes existing tables
 // goes here as a new version and runs once, after a verified backup.
@@ -7,14 +5,9 @@ export const migrations = [
   { version: 1, name: "baseline: every table created by CREATE TABLE IF NOT EXISTS as of 2026-10-19", up() {} },
   {
     version: 2,
-    name: "PalVillage: upgrade generated default Pal names",
-    up(db) {
-      db.prepare(`UPDATE users SET state_json=json_set(state_json,
-        '$.profile.agent', CASE WHEN json_extract(state_json,'$.profile.agent')=? THEN 'Your Pal' ELSE json_extract(state_json,'$.profile.agent') END,
-        '$.agent.name', CASE WHEN json_extract(state_json,'$.agent.name')=? THEN 'Your Pal' ELSE json_extract(state_json,'$.agent.name') END)
-        WHERE json_extract(state_json,'$.profile.agent')=? OR json_extract(state_json,'$.agent.name')=?`)
-        .run(legacyDefaultPalName, legacyDefaultPalName, legacyDefaultPalName, legacyDefaultPalName);
-    },
+    name: "PalVillage: reserved branding migration",
+    // Retain the version number for databases that have already applied it.
+    up() {},
   },
 ];
 

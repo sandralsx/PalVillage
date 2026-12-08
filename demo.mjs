@@ -10,8 +10,7 @@
 // Live mode reads DEMO_MODEL_BASE_URL, DEMO_MODEL and DEMO_MODEL_API_KEY from the
 // environment or from .demo-model.env.
 import { createServer } from "node:http";
-import { existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync, renameSync } from "node:fs";
-import { legacyDemoMarker } from "./brand-compat.mjs";
+import { existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync } from "node:fs";
 import { createServer as netServer } from "node:net";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,9 +62,6 @@ export function demoDir(dir = process.env.DEMO_DATA_DIR || resolve(here, ".demo-
   const path = resolve(dir);
   const protectedDirs = [resolve(here, ".data"), process.env.DATA_DIR && resolve(process.env.DATA_DIR)].filter(Boolean);
   if (protectedDirs.includes(path) || path === here) throw new Error(`Refusing to use ${path} for the demo: it is the normal data directory.`);
-  if (!existsSync(resolve(path, marker)) && existsSync(resolve(path, legacyDemoMarker))) {
-    renameSync(resolve(path, legacyDemoMarker), resolve(path, marker));
-  }
   return path;
 }
 // Deletes only a directory this script created (it holds the marker), or an empty one.

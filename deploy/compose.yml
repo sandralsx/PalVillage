@@ -10,6 +10,7 @@ services:
       DATA_DIR: /app/.data
       APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the canonical HTTPS origin}
       APP_TIME_ZONE: ${APP_TIME_ZONE:-America/New_York}
+      STARTER_CONTENT: ${STARTER_CONTENT:-1}
     volumes:
       - world_data:/app/.data
     read_only: true

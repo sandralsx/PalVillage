@@ -33,7 +33,7 @@ async function observe(bytes) {
   if (!origin) return;
   clearTimeout(timeout);
   try {
-    app = createApplication({host:'127.0.0.1',appOrigin:origin,stateTransport:'poll',dataDir:process.env.DATA_DIR || resolve(root,'.data')});
+    app = createApplication({host:'127.0.0.1',appOrigin:origin,stateTransport:'poll',dataDir:process.env.DATA_DIR || resolve(root,'.data'),starterContent:process.env.STARTER_CONTENT !== '0'});
     await app.listen(port);
     console.log(`\nYour temporary world: ${origin}/#/home`);
     if (!app.store.hasUsers()) console.log(`Owner initialization code file: ${resolve(process.env.DATA_DIR || resolve(root,'.data'),'owner-setup.code')}`);
