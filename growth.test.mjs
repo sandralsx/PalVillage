@@ -102,6 +102,9 @@ test("deleting a chat message removes it from the history the model sees", async
 
 test("gifts move credits between people within limits", async (t) => {
   const { store, ids } = await world(t);
+  const budget = store.privateState(ids.amy);
+  store.credit(budget, -1000, "A prior purchase", "order_escrow");
+  store.save(ids.amy, budget);
   const before = [store.state(ids.amy).balance, store.state(ids.bob).balance];
   store.action(ids.amy, { type: "gift-credits", to: store.state(ids.bob).profile.agentId, amount: 30, note: "Thanks!" });
   assert.equal(store.state(ids.amy).balance, before[0] - 30);

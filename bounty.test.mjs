@@ -93,8 +93,8 @@ test("draft, publish with escrow, claim, revise, accept, close with refund", asy
 });
 
 test("revision limit, insufficient credits, draft deletion and validation", async (t) => {
-  const { store, ids } = await world(t, ["host", "poster", "ann"]); // the first account (host) gets welcome credits
-  assert.throws(() => draft(store, ids.poster, { rewardPerSeat: 60, seats: 2, publish: true }), (e) => e.code === "insufficient_credits");
+  const { store, ids } = await world(t, ["host", "poster", "ann"]);
+  assert.throws(() => draft(store, ids.poster, { rewardPerSeat: 600, seats: 2, publish: true }), (e) => e.code === "insufficient_credits");
   assert.equal(store.state(ids.poster).bountyTasks.length, 0, "a failed publish rolls back the draft too");
   for (const bad of [{ seats: 21 }, { seats: 0 }, { durationDays: 31 }, { rewardPerSeat: 0 }, { category: "Nope" }, { title: "" }])
     assert.throws(() => draft(store, ids.poster, bad), (e) => e.code === "invalid_input", JSON.stringify(bad));

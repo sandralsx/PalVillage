@@ -443,13 +443,12 @@ export class Store {
           modelStep: "pending",
         },
       };
-      if (owner)
-        this.credit(
-          state,
-          1000,
-          "Initial platform credits — not model billing",
-          "grant",
-        );
+      this.credit(
+        state,
+        1000,
+        "Initial platform credits — not model billing",
+        "grant",
+      );
       this.notice(
         state,
         "Welcome to your own world",

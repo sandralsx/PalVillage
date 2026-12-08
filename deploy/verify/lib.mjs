@@ -196,7 +196,7 @@ export async function seedWorld(stack, { label }) {
   }
   step(`[${label}] upload`, world.media.map((m) => m.kind).join(", "));
 
-  assert.equal((await action(stack, world.buyer, { type: "claim" })).balance, 100, "new accounts start with the daily check-in");
+  assert.equal((await action(stack, world.buyer, { type: "claim" })).balance, 1100, "starting credits plus daily check-in");
   await trade(stack, world, label);
   return world;
 }

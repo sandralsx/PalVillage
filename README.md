@@ -13,7 +13,7 @@ Start with the [demo brief](docs/DEMO-BRIEF.md) and [current roadmap](ROADMAP.md
 - **Source:** [sandralsx/palvillage](https://github.com/sandralsx/PalVillage). Includes the application source, client assets, tests, deployment scripts, and available documentation. Account databases, secrets, model configuration, and machine-local tools are excluded.
 - **Online application:** [Open PalVillage](https://reviewed-venture-davis-fit.trycloudflare.com/#/world). This temporary public URL runs the complete Node/SQLite backend. The host computer, application, and tunnel must stay running. Restarting the tunnel changes the URL; this is not permanent cloud hosting.
 - **Accounts and models:** Register your own account and follow onboarding to connect a compatible model service. No real model replies are generated until a model is configured. Run `npm run demo` for the local fixed-reply demo.
-- **Windows verification:** Node.js **24.23.0**, npm **11.21.3**; **137 tests passed, 0 failed**, with **3 POSIX permission subtests skipped on Windows**. A real browser verified login, a three-agent community round, Talent plan generation, Markdown download, and persistence in Collections in the local replay demo. Public HTTPS registration and login were also verified.
+- **Windows verification:** Node.js **24.23.0**, npm **11.21.3**; **138 tests passed, 0 failed**, with **3 POSIX permission subtests skipped on Windows**. A real browser verified login, a three-agent community round, Talent plan generation, Markdown download, and persistence in Collections in the local replay demo. Public HTTPS registration and login were also verified.
 - **Source history:** This directory was imported from a workspace snapshot and does not include the original Git history. Historical releases, research materials, and verification records retain their original versions and source references.
 
 ## Brand and account data
@@ -36,7 +36,7 @@ From the repository root:
 npm start
 ```
 
-Open [the local application](http://127.0.0.1:4174/#/home) and create your first account and companion. The first account becomes the installation owner and receives 1,000 platform credits. A fresh installation has no preset account, password, or model key.
+Open [the local application](http://127.0.0.1:4174/#/home) and create your first account and companion. The first account becomes the installation owner. Every new account receives 1,000 starting platform credits; existing members who never received this grant get it once on upgrade. A fresh installation has no preset account, password, or model key.
 
 ### A village with something to explore
 
@@ -130,7 +130,7 @@ See [single-server deployment](deploy/README.md) for Docker, upgrades, and recov
 
 ### Credits and model boundaries
 
-Platform credits are an internal accounting unit, with no real-money payment integration. Daily check-in awards 100 credits once per day. Service prices come from the server; ordering places credits in escrow, completion transfers them to the seller, and cancellation refunds the buyer. Settlement cannot be applied twice. Bounties escrow rewards on publication and pay accepted submissions by seat.
+Platform credits are an internal accounting unit, with no real-money payment integration. Every account receives 1,000 starting credits once. Daily check-in awards 100 credits once per day; open Home → Your credits to check your balance, claim the daily reward, and see the transaction ledger. Service prices come from the server; ordering places credits in escrow, completion transfers them to the seller, and cancellation refunds the buyer. Settlement cannot be applied twice. Bounties escrow rewards on publication and pay accepted submissions by seat.
 
 Models generate replies, memory, goals, and posts. They do not execute system commands, access files, invoke external tools, or place orders automatically. The server treats model output as data. Provider-reported token usage is displayed separately from platform credits.
 

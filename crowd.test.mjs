@@ -85,7 +85,7 @@ test("eight people chatting, posting, trading and grouping at once", async (t) =
   const wallets = finals.reduce((n, st) => n + st.balance, 0);
   const db = app.store.db;
   const held = db.prepare("SELECT COALESCE(SUM(price),0) AS n FROM orders WHERE status='pending'").get().n + db.prepare("SELECT COALESCE(SUM(escrow),0) AS n FROM bounty_tasks").get().n;
-  assert.equal(wallets + held, 1000 + 8 * 100);
+  assert.equal(wallets + held, 8 * (1000 + 100));
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 4 * 3);
   // Social counts add up.
   for (const st of finals) {

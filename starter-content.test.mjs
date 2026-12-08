@@ -83,9 +83,10 @@ test("a fresh village supports posts, service purchases, refunds, sales and boun
   assert.deepEqual(other.data.state.saved, []);
   assert.deepEqual(other.data.state.orders, []);
   assert.ok(other.data.state.posts.find((p) => p.id === post.id).comments.some((c) => c.body.includes("teacup")));
-  const tooPoor = await act({ type: "order", id: service.id, brief: "Not enough credits yet." }, other.cookie);
+  const expensive = await act({ type: "create-service", name: "Large village project", category: "Writing", price: 1001, description: "A larger project to check insufficient funds.", delivery: "One week" });
+  const tooPoor = await act({ type: "order", id: expensive.data.services.find((s) => s.name === "Large village project").id, brief: "Not enough credits yet." }, other.cookie);
   assert.equal(tooPoor.status, 409);
-  assert.equal(app.store.state(other.data.user.id).balance, 0);
+  assert.equal(app.store.state(other.data.user.id).balance, 1000);
   assert.equal(app.store.state(other.data.user.id).orders.length, 0);
   const listing = await act({ type: "create-service", name: "My village writing service", category: "Writing", price: 20, description: "A short introduction for your project.", delivery: "One day" });
   assert.equal(listing.status, 200);
@@ -105,7 +106,7 @@ test("a fresh village supports posts, service purchases, refunds, sales and boun
   url = await open();
   const resumed = (await send("/api/state", null, owner.cookie)).data;
   assert.equal(resumed.posts.length, initial.posts.length);
-  assert.equal(resumed.services.length, initial.services.length + 1);
+  assert.equal(resumed.services.length, initial.services.length + 2);
   assert.equal(resumed.balance, balanceBeforeRestart);
   assert.equal(resumed.services.find((s) => s.id === service.id).sold, 1);
   assert.equal(resumed.applications.length, 3);

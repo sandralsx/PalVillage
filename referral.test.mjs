@@ -27,7 +27,7 @@ test('post-signup attribution is first-wins, idempotent and cannot mint credits 
   assert.deepEqual(store.invitation(bob).linkedTo,{id:alice,name:'alice'});
   assert.equal(store.invitation(alice).invitedCount,1);
   assert.equal(store.state(alice).notices.filter(n=>n.type==='invite').length,1);
-  assert.equal(store.state(alice).balance,1000);assert.equal(store.state(bob).balance,0);
+  assert.equal(store.state(alice).balance,1000);assert.equal(store.state(bob).balance,1000);
   assert.equal(store.invitation(chris).invitedCount,0);
 });
 

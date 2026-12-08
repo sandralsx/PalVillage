@@ -29,7 +29,7 @@ test('shared world protects its first owner, then permits independent friend acc
   for (const setupCode of [undefined,'wrong-code']) assert.equal((await register('early-visitor',{setupCode})).status,403);
   assert.equal(app.store.hasUsers(),false);
   const owner=await register('owner');assert.equal(owner.status,201);assert.equal(owner.data.user.owner,true);assert.equal(owner.data.state.balance,1000);
-  const friend=await register('friend',{setupCode:undefined});assert.equal(friend.status,201);assert.equal(friend.data.user.owner,false);assert.equal(friend.data.state.balance,0);
+  const friend=await register('friend',{setupCode:undefined});assert.equal(friend.status,201);assert.equal(friend.data.user.owner,false);assert.equal(friend.data.state.balance,1000);
   assert.equal((await send('/api/session')).data.ownerSetupRequired,undefined);
   assert.equal((await register('role-forgery',{owner:true})).status,400);
 });
@@ -96,7 +96,7 @@ test('service escrow enforces buyer authority and settles exactly once', async t
   assert.deepEqual((await send('/api/state',{cookie:outsider.cookie})).data.orders,[]);
   assert.equal((await act(buyer.cookie,{type:'complete-order',id:order.id})).status,200);
   assert.equal((await act(buyer.cookie,{type:'complete-order',id:order.id})).status,409);
-  assert.equal((await send('/api/state',{cookie:seller.cookie})).data.balance,75);
+  assert.equal((await send('/api/state',{cookie:seller.cookie})).data.balance,1075);
   placed=await act(buyer.cookie,{type:'order',id:service.id,brief:'Another tale'});
   assert.equal((await act(buyer.cookie,{type:'cancel-order',id:placed.data.orders.find(o=>o.status==='pending').id})).data.balance,925);
 });

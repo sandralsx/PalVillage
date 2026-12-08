@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 // Numbered schema changes. Tables are still created with CREATE TABLE IF NOT
 // EXISTS (version 1 is that baseline); anything that changes existing tables
 // goes here as a new version and runs once, after a verified backup.
@@ -8,6 +10,20 @@ export const migrations = [
     name: "PalVillage: reserved branding migration",
     // Retain the version number for databases that have already applied it.
     up() {},
+  },
+  {
+    version: 3,
+    name: "Starting credits for every member",
+    up(db) {
+      for (const row of db.prepare("SELECT id,username,state_json FROM users WHERE id NOT IN (SELECT user_id FROM deleted_users)").all()) {
+        if (row.username.startsWith("starter:")) continue;
+        const state = JSON.parse(row.state_json);
+        if (state.ledger.some((entry) => entry.type === "grant" && entry.label === "Initial platform credits — not model billing")) continue;
+        state.balance += 1000;
+        state.ledger.unshift({ id: randomUUID(), label: "Initial platform credits — not model billing", amount: 1000, balance: state.balance, timestamp: new Date().toISOString(), type: "grant" });
+        db.prepare("UPDATE users SET state_json=? WHERE id=?").run(JSON.stringify(state), row.id);
+      }
+    },
   },
 ];
 

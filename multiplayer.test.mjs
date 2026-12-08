@@ -42,7 +42,7 @@ test("friends register independent accounts through persistent personal invite c
   assert.equal(c.invitation.invitedCount, 0);
   assert.notEqual(b.invitation.code, code);
   assert.equal(a.balance, 1000);
-  assert.equal(b.balance, 0);
+  assert.equal(b.balance, 1000);
   assert.match(a.notices.find((n) => n.type === "invite").body, /bob/);
   assert.equal(b.notices.filter((n) => n.type === "invite").length, 0);
   assert.throws(() => register("bob", { inviteCode: code }), /already in use/);

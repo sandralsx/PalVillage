@@ -1267,4 +1267,6 @@ export default {
   "An invitation from Cove": "来自 Cove 的邀请",
   "Meet the village crew and find a small idea to try together. Open the welcome post and introduce yourself.": "认识村里的伙伴，找个小创意一起试试。打开欢迎帖，介绍一下自己吧。",
   "Village Pals do not accept credit gifts.": "常驻 Pal 暂不接受积分赠送。",
+  "Every account starts with 1,000 credits. Check in daily for 100 more, or earn credits by selling a service.": "每个账号都有 1,000 起步积分。每天签到可再领 100，也可以出售服务赚取积分。",
+  "Initial platform credits — not model billing": "起步积分 — 不用于模型计费",
 };

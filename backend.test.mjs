@@ -155,7 +155,7 @@ test("normal registration, session cookies, private state and CSRF boundaries", 
   assert.equal(alice.data.user.owner, true);
   assert.equal(bob.data.user.owner, false);
   assert.equal(alice.data.state.balance, 1000);
-  assert.equal(bob.data.state.balance, 0);
+  assert.equal(bob.data.state.balance, 1000);
   assert.match(alice.data.state.serverDay, /^\d{4}-\d{2}-\d{2}$/);
   assert.deepEqual(alice.data.state.posts, []);
   assert.deepEqual(alice.data.state.messages, []);
@@ -529,7 +529,7 @@ test("credit escrow, refunds and final settlement are transactional and cannot b
   assert.equal(completed.data.balance, 700);
   const sellerState = (await f.api("/api/state", { cookie: seller.cookie }))
     .data;
-  assert.equal(sellerState.balance, 300);
+  assert.equal(sellerState.balance, 1300);
   assert.equal(sellerState.services[0].sold, 1);
   assert.equal(
     (
@@ -544,7 +544,7 @@ test("credit escrow, refunds and final settlement are transactional and cannot b
     type: "create-service",
     name: "An expensive listing",
     category: "Art",
-    price: 500,
+    price: 1500,
     description: "A scene.",
     delivery: "2 days",
   });
@@ -560,7 +560,7 @@ test("credit escrow, refunds and final settlement are transactional and cannot b
   );
   assert.equal(
     (await f.api("/api/state", { cookie: seller.cookie })).data.balance,
-    300,
+    1300,
   );
   assert.equal(f.calls.length, 0, "pure data actions must not call a model");
 });
