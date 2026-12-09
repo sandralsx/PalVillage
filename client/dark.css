@@ -435,7 +435,7 @@
 :root[data-theme="dark"] .sheet-body > p {
   color: #919886;
 }
-:root[data-theme="dark"] input:not(.home-composer input, .search-field input),
+:root[data-theme="dark"] input:not([type="checkbox"], [type="radio"], .home-composer input, .search-field input),
 :root[data-theme="dark"] textarea:not(.chat-composer textarea) {
   border: 1px solid #4b4d45;
   background: #1d1d1df0;
@@ -535,7 +535,7 @@
 :root[data-theme="dark"] .dm-pending {
   color: #92968a;
 }
-:root[data-theme="dark"] form input:not([type="checkbox"]),
+:root[data-theme="dark"] form input:not([type="checkbox"], [type="radio"]),
 :root[data-theme="dark"] form textarea,
 :root[data-theme="dark"] form select {
   background: #1d1d1d;

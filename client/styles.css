@@ -1806,7 +1806,7 @@ form label {
   display: block;
   margin: 0 0 9px;
 }
-input:not(.home-composer input, .search-field input),
+input:not([type="checkbox"], [type="radio"], .home-composer input, .search-field input),
 textarea:not(.chat-composer textarea) {
   width: 100%;
   border: 1px solid #dfe2d6;
@@ -2644,7 +2644,7 @@ form label {
   font-weight: 600;
   margin: 19px 0 9px;
 }
-form input:not([type="checkbox"]),
+form input:not([type="checkbox"], [type="radio"]),
 form textarea,
 form select {
   width: 100%;
@@ -2970,11 +2970,18 @@ form.search-field input {
   align-items: center;
   gap: 10px;
   line-height: 1.5;
+  min-height: 44px;
+  cursor: pointer;
 }
 .check-label input {
   accent-color: #85936c;
   width: 17px;
   height: 17px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+.check-label .check-toggle {
   flex-shrink: 0;
 }
 .form-columns {
